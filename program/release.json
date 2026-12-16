@@ -1,0 +1,10 @@
+{
+  "version": "0.3.5",
+  "file": "google-flow-cli-0.3.5.tgz",
+  "files": {
+    "google-flow-cli-0.3.5.tgz": "f059519cb40ed696e126a4a4fda12f35dc6fbe7542c8483d9cebfc5e261a0522",
+    "flow-local/package.json": "7112552afc92912fab011fecd5572ecdc987774d5e5393d4ea5edc031dd80f48",
+    "flow-local/package-lock.json": "9b452fab3c6466391c3b96fe16c08b870a27a7ae8e67bbf2a53a80875ebb24b7"
+  },
+  "guideSha256": "53aa1e46c5ae18c2325ae8358e55c546383d0a9afd5a81486803e25179b9a551"
+}

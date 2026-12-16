@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="544" viewBox="0 0 1200 544" role="img" aria-labelledby="fl-title fl-info" id="fl-map">
+<title id="fl-title">CLI 如何協助製作過場影片</title>
+<desc id="fl-info">你同意報價後，Flow 網頁準備素材，CLI 送出一次請求並核對作品後下載。</desc>
+<defs>
+<style>
+#fl-map text{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+#fl-map path,#fl-map rect{stroke-linecap:round;stroke-linejoin:round}
+</style><g id="fl-base" stroke="#4c6e9f" stroke-width=".95">
+        <path d="M0 79h132l2 3H2Z M132 0l2 3v79l-2-3Z" fill="#cfe0ff"/>
+        <path d="M0 0h132v79H0Z" fill="#ffffff"/>
+      </g>
+      <g id="fl-chrome">
+        <use href="#fl-base"/>
+        <path d="M1 1H131V14H1Z" fill="#cfe0ff"/>
+        <path d="M0 14H132" stroke="#7594c9"/>
+        <g fill="#4c6e9f"><circle cx="8" cy="7" r="1.6"/><circle cx="14" cy="7" r="1.6"/><circle cx="20" cy="7" r="1.6"/></g>
+        <rect x="34" y="4" width="73" height="6" rx="3" fill="#ffffff" stroke="#7594c9" stroke-width=".75"/>
+        <path d="M116 7H124" stroke="#4c6e9f" stroke-width="1.3"/>
+      </g>
+      <g id="fl-crane" stroke="#a93f25" stroke-width=".9">
+        <path d="M-25 -9L-10 -5L1 -20L4 1L16 -10L25 -6L17 -5L9 7L-2 14Z" fill="#f17c46"/>
+        <path d="M-25 -9L9 7L-2 14Z M-10 -5L4 1L1 -20Z" fill="#fbbc04"/>
+        <path d="M4 1L-2 14L9 7" fill="#f17c46"/>
+      </g>
+      <g id="fl-coin" stroke="#a93f25" stroke-width=".9">
+        <path d="M-16 0a16 8 0 0 0 32 0v5a16 8 0 0 1 -32 0Z" fill="#fbbc04"/>
+        <ellipse rx="16" ry="8" fill="#f17c46"/>
+        <ellipse rx="9" ry="4" fill="#fbbc04" stroke="none"/>
+      </g>
+      <g id="fl-stack">
+        <use href="#fl-coin" y="9"/><use href="#fl-coin" y="2"/><use href="#fl-coin" y="-5"/>
+      </g>
+      <g id="fl-check">
+        <circle r="13" fill="#4285f4" stroke="#174ea6"/>
+        <path d="M-6 0L-1 5L7 -5" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+      </g>
+      <g id="fl-prompt">
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-base"/>
+          <path d="M10 11H122V45H10Z" fill="#e1ecff"/>
+          <path d="M11 55H74M11 63H92M11 71H53" stroke="#4c6e9f" stroke-width="1.65"/>
+          <path d="M105 52L123 61L105 71L108 62L116 61L108 60Z" fill="#4285f4" stroke="#174ea6" stroke-width=".9"/>
+        </g>
+        <path d="M116 68L140 81L130 84L125 94Z" fill="#ffffff" stroke="#174ea6" stroke-width="1.25"/>
+      </g>
+      <g id="fl-askVideo">
+        <use href="#fl-prompt"/>
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-cloudlet" transform="translate(43 28) scale(.77)"/>
+          <path d="M66 28H78L74 24M78 28L74 32" fill="none" stroke="#174ea6" stroke-width="1.25"/>
+          <use href="#fl-plane" transform="translate(101 29) scale(.76)"/>
+        </g>
+      </g>
+      <g id="fl-askRead">
+        <use href="#fl-prompt"/><use href="#fl-stack" transform="translate(85 40) scale(.86)"/>
+        <path d="M110 36c0-8 14-8 14 0 0 5-8 5-8 10M116 51v.6" fill="none" stroke="#174ea6" stroke-width="2.3"/>
+      </g>
+      <g id="fl-askTrack">
+        <use href="#fl-prompt"/>
+        <use href="#fl-crane" transform="translate(109 47) rotate(9) scale(1.1)"/>
+      </g>
+      <g id="fl-cli" transform="matrix(1 .25 -.55 .68 51 11)">
+        <use href="#fl-chrome"/>
+        <path d="M5 19H127V74H5Z" fill="#e1ecff"/>
+        <path d="M15 28l6 5-6 5M26 38h10" stroke="#174ea6" stroke-width="2.1" fill="none"/>
+        <path d="M43 33H65M73 33H106M44 47H91" stroke="#174ea6" stroke-width="2.1"/>
+        <path d="M14 47H35M14 59H63M71 59H80" stroke="#4c6e9f" stroke-width="1.7"/>
+        <path d="M87 54H93V64H87Z" fill="#1a73e8"/>
+      </g>
+      <g id="fl-login">
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-chrome"/>
+          <circle cx="39" cy="46" r="21" fill="#e1ecff" stroke="#1a73e8"/>
+          <circle cx="39" cy="40" r="7.4" fill="#1a73e8"/>
+          <path d="M26 58Q39 39 52 58Q40 69 26 58Z" fill="#1a73e8"/>
+          <path d="M73 33H116M73 46H106M73 59H97" stroke="#4c6e9f" stroke-width="1.7"/>
+        </g>
+        <path d="M129 56Q139 66 150 66V79Q150 93 129 103Q108 93 108 79V66Q119 66 129 56Z" fill="#e1ecff" stroke="#174ea6" stroke-width="1.2"/>
+        <path d="M119 80l7 6 13-14" fill="none" stroke="#174ea6" stroke-width="2.3"/>
+      </g>
+      <g id="fl-prep" transform="matrix(1 .25 -.55 .68 51 11)">
+        <use href="#fl-chrome"/>
+        <path d="M8 21H57V53H8Z M74 21H124V53H74Z" fill="#e1ecff" stroke="#7594c9"/>
+        <use href="#fl-cloudlet" transform="translate(38 37) scale(.7)"/>
+        <use href="#fl-plane" transform="translate(99 37) scale(.9)"/>
+        <path d="M61 37H70L66 33M70 37L66 41" fill="none" stroke="#174ea6" stroke-width="1.4"/>
+        <path d="M8 60H55V70H8Z M77 60H124V70H77Z" fill="#e1ecff" stroke="#174ea6" stroke-width=".85"/>
+        <path d="M56 60H76V70H56Z" fill="#fbbc04"/>
+        <path d="M66 55V74" stroke="#174ea6" stroke-width="1.2"/>
+      </g>
+      <g id="fl-inactive">
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-chrome"/>
+          <rect x="12" y="23" width="39" height="44" fill="#cfe0ff"/>
+          <path d="M61 27H114M61 39H102M61 51H113M61 63H91" stroke="#7594c9" stroke-width="2"/>
+          <path d="M24 36L40 53M40 36L24 53" stroke="#4c6e9f" stroke-width="1.6"/>
+        </g>
+        <circle cx="128" cy="79" r="18" fill="#e1ecff" stroke="#174ea6"/>
+        <path d="M120 79L136 79V90H120Z" fill="#4285f4" stroke="#174ea6"/>
+        <path d="M123 78V75a5 5 0 0 1 10 0v3" stroke="#174ea6" stroke-width="1.5" fill="none"/>
+      </g>
+      <g id="fl-trackprep" transform="matrix(1 .25 -.55 .68 51 11)">
+        <use href="#fl-chrome"/>
+        <path d="M8 21H83V70H8Z" fill="#e1ecff"/>
+        <use href="#fl-crane" transform="translate(54 46)"/>
+        <path d="M91 28H124M91 44H124M91 60H124" stroke="#4c6e9f" fill="none" stroke-width="1.2"/>
+        <g stroke="#174ea6" fill="#1a73e8">
+          <circle cx="103" cy="28" r="4.5"/><circle cx="117" cy="44" r="4.5"/><circle cx="98" cy="60" r="4.5"/>
+        </g>
+      </g>
+      <g id="fl-rack" stroke="#4c6e9f" stroke-width=".9">
+        <path d="M9 5L48 -11L170 13L132 32Z" fill="#ffffff"/>
+        <path d="M9 5L132 32V45L9 18Z" fill="#cfe0ff"/>
+        <path d="M132 32L170 13V26L132 45Z" fill="#cfe0ff"/>
+        <path d="M20 14L45 19M50 20L66 24" stroke="#4c6e9f" stroke-width="1.5"/>
+        <circle cx="111" cy="34" r="2.2" fill="#1a73e8" stroke="none"/>
+        <circle cx="120" cy="36" r="2.2" fill="#fbbc04" stroke="none"/>
+      </g>
+      <g id="fl-cloud">
+        <use href="#fl-rack" transform="translate(3 57)"/>
+        <use href="#fl-rack" transform="translate(3 39)"/>
+        <path d="M77 53C59 53 52 26 75 21C82 -2 116 1 122 24C149 23 149 53 129 53Z" fill="#e1ecff" stroke="#174ea6" stroke-width="1.2"/>
+      </g>
+      <g id="fl-movie">
+        <use href="#fl-cloud"/>
+        <path d="M94 19L114 32L94 43Z" fill="#4285f4" stroke="#174ea6"/>
+      </g>
+      <g id="fl-balance">
+        <use href="#fl-cloud"/>
+        <use href="#fl-stack" transform="translate(102 30) scale(.85)"/>
+      </g>
+      <g id="fl-track">
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-chrome"/>
+          <path d="M7 20H125V72H7Z" fill="#e1ecff"/>
+          <path d="M9 53Q23 40 37 46T60 43" stroke="#174ea6" stroke-dasharray="3 4" fill="none" stroke-width="1.25"/>
+          <use href="#fl-crane" transform="translate(83 46) scale(1.17)"/>
+          <path d="M54 37V25H68M92 25H110V37M110 54V66H92M68 66H54V54" stroke="#174ea6" stroke-width="1.8" fill="none"/>
+        </g>
+      </g>
+      <g id="fl-file">
+        <path d="M9 78L42 29L160 59L126 109Z" stroke="#4c6e9f" fill="#cfe0ff" stroke-width=".85"/>
+        <g transform="matrix(1 .25 -.55 .68 49 8)">
+          <use href="#fl-base"/>
+          <path d="M6 13H126V65H6Z" fill="#e1ecff"/>
+          <path d="M7 7H126M7 72H126" stroke="#4c6e9f" stroke-width="2.35" stroke-dasharray="4 7"/>
+        </g>
+      </g>
+      <g id="fl-mp4">
+        <use href="#fl-file"/>
+        <g transform="matrix(1 .25 -.55 .68 49 8)">
+          <path d="M7 54L42 39L54 54V26H65V54H80V36H88V54H125" fill="none" stroke="#7594c9"/>
+          <use href="#fl-plane" transform="translate(67 38) scale(1.38)"/>
+        </g>
+        <use href="#fl-check" transform="translate(146 79)"/>
+      </g>
+      <g id="fl-webm">
+        <use href="#fl-file"/>
+        <g transform="matrix(1 .25 -.55 .68 49 8)">
+          <use href="#fl-crane" transform="translate(76 39) scale(1.08)"/>
+          <rect x="52" y="20" width="52" height="39" fill="none" stroke="#174ea6" stroke-width="1.25"/>
+          <path d="M37 20H52" stroke="#174ea6" stroke-width="3.5"/>
+        </g>
+        <use href="#fl-check" transform="translate(146 79)"/>
+      </g>
+      <g id="fl-answer">
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-base"/>
+          <path d="M11 11H121V25H11Z" fill="#e1ecff"/>
+          <path d="M12 38H62M12 50H76M12 62H49" stroke="#4c6e9f" stroke-width="1.7"/>
+          <path d="M88 37L89 60H119V37Z" fill="#f17c46"/>
+        </g>
+        <use href="#fl-stack" transform="translate(128 66)"/>
+        <use href="#fl-check" transform="translate(147 82) scale(.85)"/>
+      </g>
+
+<g id="fl-cloudlet" stroke="#4285f4" stroke-width="1.3">
+ <circle cx="11" cy="-8" r="10" fill="#fbbc04" stroke="none"/>
+ <path d="M-14 11C-27 11-26-6-14-6C-11-21 9-17 10-6C25-7 25 11 13 11Z" fill="white"/>
+</g>
+<g id="fl-plane">
+ <path d="M-28 -6L28 -15L-3 15L-12 5Z" fill="#EA4335"/>
+ <path d="M-12 5L28 -15L-6 1L-11 12Z" fill="#b62322"/>
+ <path d="M-6 1L28 -15L-3 15Z" fill="#ef5544"/>
+</g>
+<path id="fl-wave" d="M0 0v-4m6 11v-14m6 20v-26m6 24V-11m6 17V-6m6 10V-4m6 14v-20m6 25V-15m6 23V-8m6 12V-4" stroke="currentColor" stroke-width="3.6" fill="none"/>
+<g id="fl-askMix"><use href="#fl-prompt"/><use href="#fl-wave" color="#da4034" transform="translate(69 38) rotate(14) scale(1 .64)"/></g>
+<g id="fl-low" transform="matrix(1 .25 -.55 .68 51 11)">
+ <use href="#fl-chrome"/><use href="#fl-wave" color="#da4034" transform="translate(16 43) scale(1.83 1.25)"/>
+ <path d="M12 67H120" stroke="#7692ba" stroke-width="2"/>
+</g>
+<g id="fl-high" transform="matrix(1 .25 -.55 .68 51 11)">
+ <use href="#fl-chrome"/><use href="#fl-wave" color="#1967d2" transform="translate(14 44) scale(.9 1.5)"/>
+ <use href="#fl-wave" color="#1967d2" transform="translate(68 44) scale(.9 1.5)"/>
+ <path d="M12 67H120" stroke="#7692ba" stroke-width="2"/>
+</g>
+<g id="fl-mix" transform="matrix(1 .25 -.55 .68 51 11)">
+ <use href="#fl-chrome"/><use href="#fl-wave" color="#da4034" transform="translate(14 32) scale(1.45 .75)"/>
+ <use href="#fl-wave" color="#1967d2" transform="translate(40 60) scale(1.45 .75)"/>
+ <path d="M12 46H120" stroke="#7692ba" stroke-width="1"/>
+</g>
+<g id="fl-wav">
+ <use href="#fl-file"/><use href="#fl-wave" color="#1967d2" transform="matrix(1.75 .438 -.55 .68 45 38)"/>
+ <use href="#fl-check" transform="translate(146 79)"/>
+</g>
+<marker id="fl-pointer" markerWidth="8" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="#5085dc" stroke-width="1.5"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f2f6ff" rx="22"/>
+<g id="fl-lines" fill="none" stroke="#5085dc" stroke-width="2.5" marker-end="url(#fl-pointer)">
+ <path d="M321 97H453"/><path d="M702 97H834"/>
+ <path d="M1082 97H1114Q1144 97 1144 127V327Q1144 357 1114 357H1082"/>
+ <path d="M834 357H702"/><path d="M453 357H321"/>
+</g>
+<g id="fl-mobile" stroke="#5085dc" stroke-width="2" marker-end="url(#fl-pointer)" display="none"><path d="M81 109v21"/><path d="M81 231v21"/><path d="M81 353v21"/><path d="M81 475v21"/><path d="M81 597v21"/></g>
+<g class="fl-item" transform="translate(200 27)" text-anchor="middle">
+  <use href="#fl-askVideo" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">01　</tspan><tspan>你描述過場效果</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">「讓紙飛機飛出雲層」</text>
+</g>
+<g class="fl-item" transform="translate(580 27)" text-anchor="middle">
+  <use href="#fl-cli" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">02　</tspan><tspan>Agent 執行 CLI 指令</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">套用你同意的點數上限</text>
+</g>
+<g class="fl-item" transform="translate(960 27)" text-anchor="middle">
+  <use href="#fl-login" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">03　</tspan><tspan>CLI 確認帳戶已登入</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">使用專用的背景瀏覽器</text>
+</g>
+<g class="fl-item" transform="translate(960 287)" text-anchor="middle">
+  <use href="#fl-prep" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">04　</tspan><tspan>Flow 網頁準備首尾幀</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">CLI 核對影片次序和報價</text>
+</g>
+<g class="fl-item" transform="translate(580 287)" text-anchor="middle">
+  <use href="#fl-movie" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">05　</tspan><tspan>CLI 送出一次請求</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">Google Flow 生成過場</text>
+</g>
+<g class="fl-item" transform="translate(200 287)" text-anchor="middle">
+  <use href="#fl-mp4" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">06　</tspan><tspan>CLI 核對作品並下載</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">取得 8 秒過場 MP4</text>
+</g>
+</svg>

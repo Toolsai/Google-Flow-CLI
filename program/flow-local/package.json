@@ -1,0 +1,8 @@
+{
+  "name": "flow-local",
+  "version": "0.3.5",
+  "private": true,
+  "dependencies": {
+    "google-flow-cli": "file:../google-flow-cli-0.3.5.tgz"
+  }
+}

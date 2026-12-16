@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42">
+<rect width="42" height="42" rx="10" fill="white"/>
+<g stroke-width="5" stroke-linecap="round" transform="translate(10 0) skewX(-22)">
+<path d="M8 15v13" stroke="#4285f4"/><path d="M16 10v22" stroke="#ea4335"/>
+<path d="M24 14v15" stroke="#fbbc04"/><path d="M32 17v9" stroke="#34a853"/>
+</g></svg>

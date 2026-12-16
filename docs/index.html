@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Google Flow CLI ｜ 用 Agent 創作圖片與影片</title>
+<meta name="description" content="把提示貼給 Agent，即可安裝 Google Flow CLI 和 Skill。探索 42 款 Flow 工具、410 個參數欄位和 4 個創作案例，親手拆開海報圖層，播放實測影片。">
+<link rel="canonical" href="https://toolsai.github.io/Google-Flow-CLI/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/deck.webp">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:title" content="Google Flow CLI ｜ 用 Agent 創作圖片與影片">
+<meta property="og:description" content="把提示貼給 Agent，即可安裝 Google Flow CLI 和 Skill。探索 42 款 Flow 工具、410 個參數欄位和 4 個創作案例，親手拆開海報圖層，播放實測影片。">
+<meta property="og:url" content="https://toolsai.github.io/Google-Flow-CLI/">
+<meta property="og:image" content="https://toolsai.github.io/Google-Flow-CLI/assets/cover.webp">
+<meta property="og:image:alt" content="Google Flow CLI 的六張創作概念圖">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--blue:#155fcf;--signal:#196be7;--ink:#141822;--body:#475264;--sub:#5b667b;--rule:#dce2ec;--wash:#f4f8ff;--poster:url(assets/deck.webp);--radius:22px;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang TC","Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;scroll-behavior:smooth;background:#fff}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,ol,ul,figure{margin:0}
+button,select,input{font:inherit;color:inherit}
+button,a,select,summary,input[type=range]{-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+button,a{transition:color .16s,background .16s,box-shadow .16s,transform .24s}
+a{color:var(--blue);text-decoration:none}
+a:hover,.textlink:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #1a73e8;outline-offset:4px}
+[hidden]{display:none!important}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+strong{font-weight:650;color:var(--ink)}
+.visually,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{position:fixed;top:8px;left:10px;padding:9px;z-index:99;background:white}
+.wrap{width:min(1136px,89%);margin:auto}
+header,nav,.brand,.mark,.cta,.tease,.kicker,.pickHead,.setting,.slider,.swatches,.sample,.actions,.viewBar,.toggles,.tabs,.method,.copy,.toolHead,.field .codeName,.selector,.searchField,.labelrow,footer{display:flex;align-items:center}
+header{justify-content:space-between;height:84px;max-width:1830px;width:92%;margin:auto;gap:18px;position:relative;z-index:2}
+.brand{font-size:18px;font-weight:620;gap:12px;letter-spacing:-.3px;color:var(--ink)}
+.mark{gap:3px;transform:skewX(-23deg);margin:0 2px}
+.mark i{display:block;width:6px;height:17px;background:#4285f4;border-radius:6px}
+.mark i:nth-child(2){height:25px;background:#ea4335}
+.mark i:nth-child(3){height:19px;background:#fbbc04}
+.mark i:last-child{height:12px;background:#34a853}
+nav{gap:clamp(20px,3.3vw,60px)}
+nav a{font-size:15px;color:#363d47;font-weight:530}
+nav a:hover,.brand:hover,.tease:hover{color:var(--blue);text-decoration:none}
+.cta,.copy{background:var(--blue);color:white;border-radius:100px;font-size:15px;gap:10px;line-height:1.35;font-weight:550;padding:13px 22px;white-space:nowrap;justify-content:center}
+.cta span{font-size:20px;line-height:.9}
+.cta:hover,.copy:hover{background:#0b4db7;text-decoration:none;box-shadow:0 4px 10px #174ea622}
+.copy{display:inline-flex;min-height:46px}
+[data-copy] svg,.searchField svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.75}
+.copy.done{background:#123975}
+.hero{text-align:center;overflow:clip;position:relative;padding-top:clamp(32px,5.5vh,76px)}
+.heroActions{display:flex;align-items:center;justify-content:center;gap:25px;margin-top:25px}
+.heroActions .tease{color:var(--ink);margin:0;font-size:16px}
+.heroActions .tease span{font-size:18px}
+.heroActions .tease:hover span{transform:translate(2px,-2px)}
+.version{display:inline-block;font-size:14px;font-weight:520;letter-spacing:.3px;color:#57617a}
+.version span{padding:0 4px}
+h1{font-family:"Helvetica Neue",Arial,sans-serif;font-size:clamp(72px,8.15vw,148px);letter-spacing:-.058em;font-weight:700;line-height:1.05;margin:16px 0 19px}
+h1 b{font-weight:inherit;color:var(--signal)}
+.heroText>p{font-size:clamp(20px,1.75vw,31px);line-height:1.48;font-weight:500;letter-spacing:-.034em;color:#373f4d}
+.tease{display:inline-flex;gap:8px;font-weight:570;margin-top:18px;font-size:16px}
+.tease span{font:22px/1 Arial;transition:transform .2s}
+.tease:hover span{transform:translateY(3px)}
+.shelf{--cw:min(15.05vw,272px);--spread:1;--fan:1;--drop:0;margin:clamp(44px,4.8vw,84px) auto 0;position:relative;height:calc(var(--cw)*1.74);isolation:isolate}
+.shot{position:absolute;left:50%;top:0;width:var(--cw);aspect-ratio:4/5;transform:translateX(calc(-50% + var(--dx)*var(--cw)*1.079*var(--spread))) translateY(calc(var(--cw)*(var(--rise)*var(--fan) + var(--drop)))) rotate(calc(var(--dx)*9deg*var(--fan)));border-radius:min(1.3vw,24px);will-change:transform;transition:none}
+.shot .plate{display:block;position:absolute;inset:0;overflow:hidden;border-radius:inherit;background-image:var(--poster);background-size:304% 202.67%;background-position:var(--px) var(--py);box-shadow:0 9px 20px -10px #24355f50;transition:transform .35s cubic-bezier(.2,.75,.15,1),box-shadow .28s}
+.shot .face{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;position:absolute;inset:auto 0 0;text-align:left;color:white;font-weight:560;line-height:1.4;padding:35% 8% 9%;font-size:clamp(14px,1.32vw,23px);background:linear-gradient(transparent,#09172abf);opacity:0;transition:opacity .25s}
+.face small{display:block;font-size:.7em;font-weight:450;letter-spacing:0}
+.face b{font-size:1.35em;font-weight:400}
+.shot:hover,.shot:focus-visible{z-index:9}
+.shot:is(:hover,:focus-visible) .plate{transform:translateY(-8%) rotate(calc(-1 * var(--dx)*9deg*var(--fan))) scale(1.08);box-shadow:0 20px 42px -15px #102d644a}
+.shot:is(:hover,:focus-visible) .face{opacity:1}
+.legend{font-size:14px;color:var(--sub);padding:16px 0 18px}
+section[id]{scroll-margin-top:15px}
+.feature{padding:clamp(70px,7.7vw,142px) 0 clamp(84px,9vw,150px)}
+.kicker{font-size:15px;font-weight:580;line-height:1.35;gap:10px;color:var(--blue);margin-bottom:22px;letter-spacing:.005em}
+.pip{width:11px;height:11px;border-radius:50%;background:#4285f4;display:inline-block}
+.pip.red{background:#ea4335}.pip.yellow{background:#fbbc04}
+.kicker span:not(.pip){color:#aeb9cb;font-size:13px}
+h2{font-size:clamp(40px,4.1vw,69px);font-weight:650;letter-spacing:-.045em;line-height:1.18;text-wrap:balance}
+h3{font-size:clamp(25px,2.22vw,36px);line-height:1.25;font-weight:640;letter-spacing:-.036em}
+h4{font-size:23px;line-height:1.4;letter-spacing:-.02em}
+.lead,.muted,.footnote,#needs,details p,.method,#specialDesc,#finderHint,.way-summary,.before li,footer p{color:var(--body);text-wrap:pretty}
+.lead{font-size:clamp(17px,1.48vw,21px);line-height:1.7;margin:21px 0 40px}
+.muted{margin-top:11px;font-size:17px}
+.liveGrid{display:grid;grid-template-columns:1.46fr 1fr;gap:clamp(26px,4vw,64px);align-items:start}
+.workbench{background:var(--paper,#edf3ff);min-width:0;border-radius:var(--radius);display:flex;flex-direction:column;position:relative;align-items:stretch;transition:background .25s;padding:20px 0 22px;overflow:hidden}
+.viewBar{z-index:2;align-self:center;gap:2px;border:1px solid #1d388612;box-shadow:0 2px 6px #14274a0c;background:#ffffffed;border-radius:24px;padding:4px}
+.viewBar button,.tabs button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:3px;border-radius:90px;padding:9px 15px;font-size:14px;font-weight:550;line-height:1.4}
+.viewBar button:hover,.tabs button:hover{background:#edf3ff}
+.viewBar button[aria-pressed=true],.tabs button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.play{width:14px;height:14px;fill:currentColor}
+.stage{width:100%;height:clamp(350px,31vw,428px);position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.stage>img,.stage>video{height:91%;max-width:96%;border-radius:12px;object-fit:contain;box-shadow:0 8px 22px #172f6322}
+.stage>video{background:#0b1220;aspect-ratio:1280/1706}
+.planes{position:absolute;width:100%;height:100%;display:grid;place-items:center;--amt:.7}
+.plane{grid-area:1/1;display:block;position:relative;width:34%;max-width:232px;aspect-ratio:3/4;border-radius:13px;transform:translateX(calc(var(--layer)*var(--gap,52%))) skewY(calc(var(--amt)*17deg)) scaleX(calc(1 - var(--amt)*.2));background:#ffffff37;box-shadow:inset 0 0 0 1px #ffffffde,0 11px 24px -6px #183b8529;transition:opacity .24s,transform .45s cubic-bezier(.25,.7,.25,1),background .24s,box-shadow .24s;overflow:hidden}
+.plane img{width:100%;height:100%;display:block;object-fit:contain}
+.plane:first-child{background:white}
+.planes.flat .plane{transform:translateX(0) scale(1.13);background:transparent;box-shadow:none}
+.planes.flat .plane:first-child{box-shadow:0 8px 22px #172f6322}
+.planes.sliding .plane{transition:none}
+.plane.off{opacity:0}
+.toggles{justify-content:center;gap:6px;flex-wrap:wrap;align-self:center;max-width:98%}
+.toggles button{border-radius:50px;display:inline-flex;align-items:center;gap:5px;background:#fffffff0;color:#455268;font-size:14px;line-height:1.35;padding:10px 14px;box-shadow:0 1px 3px #0519390d}
+.toggles button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.toggles button[aria-pressed=true]{color:#114fab}
+.toggles button[aria-pressed=true] path:last-child{display:none}
+#workCaption{text-align:center;color:#364459;line-height:39px;font-size:15px}
+.controller{padding-top:9px;min-width:0}
+.pickHead,.toolHead,.setting,.selector,footer{justify-content:space-between;gap:10px}
+.pickHead>span,.toolHead>span:last-child{color:var(--blue);font-size:15px;font-weight:560;white-space:nowrap}
+.properties{margin:19px 0 26px}
+.setting{padding:14px 0;min-height:58px;border-bottom:1px solid var(--rule);font-size:15px}
+.setting code{color:var(--sub);font-size:13px;margin-left:5px}
+.sample,.slider,.swatches{gap:9px}
+.sample img{width:24px;height:28px;border-radius:4px;object-fit:cover}
+select{background:#fff;border:1px solid #c7d0dd;border-radius:10px;padding:7px 10px 7px 12px;min-width:130px;line-height:1.35}
+input[type=range]{width:clamp(86px,9vw,132px);margin:0;accent-color:var(--blue)}
+output{min-width:40px;font:500 15px/1.4 "Helvetica Neue",Arial,sans-serif;text-align:right;font-variant-numeric:tabular-nums;color:var(--blue)}
+.swatches button{width:25px;aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #23396026}
+.swatches button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #23396026,0 0 0 2px #fff,0 0 0 4px var(--blue)}
+.actions{gap:24px;flex-wrap:wrap}
+.textlink{font-size:15px;font-weight:580;line-height:1.55;color:var(--blue);text-align:left}
+.footnote{margin-top:17px;font-size:14px;color:#596476}
+details{border-top:1px solid var(--rule)}
+summary{padding:21px 36px 21px 0;font-size:18px;font-weight:570;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:5px;top:50%;transform:translateY(-50%);font:24px/1 Arial;color:#466083}
+details[open]>summary:after{content:"−"}
+summary:hover{color:var(--blue)}
+details p{max-width:850px;margin:0 0 15px}
+details .copy,details p:last-child{margin-bottom:24px}
+.snippet{margin-top:12px;border:0}
+.snippet summary,.extend summary{font-size:15px;color:var(--blue);padding:12px 28px 12px 0}
+.snippet p{font-size:15px}
+#exCommand{display:block;background:var(--wash);padding:16px;border-radius:12px;overflow-wrap:anywhere;margin-bottom:12px}
+.showcase{margin-top:78px}
+#examples{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:13px;margin:28px 0 16px}
+.sampleTool{text-align:left;line-height:1.35;align-self:start;min-width:0;color:#394458;letter-spacing:-.025em;font-size:14px;font-weight:540;border-radius:14px}
+.sampleTool .thumb{display:flex;aspect-ratio:1;overflow:hidden;position:relative;margin:0 0 10px;border-radius:14px;background:#e8edf6;transition:transform .24s}
+.sampleTool img{width:100%;height:100%;object-fit:cover}
+.sampleTool:nth-child(3) .thumb,.sampleTool:nth-child(8) .thumb{background:#bbdcff}
+.sampleTool:nth-child(8) .thumb{background:#ffe0c9}
+.sampleTool:nth-child(3) img,.sampleTool:nth-child(8) img{object-fit:contain;padding:8%}
+.sampleTool:hover .thumb{transform:translateY(-5px)}
+.sampleTool[aria-pressed=true]{color:var(--blue)}
+.sampleTool[aria-pressed=true] .thumb{box-shadow:0 0 0 2px white,0 0 0 5px var(--signal)}
+#exampleDetail{display:grid;grid-template-columns:minmax(260px,.95fr) 1.4fr;gap:5%;padding:30px 0 0;border-top:1px solid var(--rule);align-items:center}
+.spotlight{display:flex;align-items:center;justify-content:center;max-width:100%;border-radius:19px;background:var(--wash);height:334px}
+.spotlight[data-art="cutout"]{background:#dcecff}
+.spotlight[data-art="metal"]{background:#ffecdf}
+.spotlight[data-art="brush"]{background:#f2eee5}
+.spotlight img{width:100%;height:100%;object-fit:contain;border-radius:16px}
+.spotlight[data-art="cutout"] img,.spotlight[data-art="metal"] img{padding:21px}
+.spotlight[data-art="crest"],.spotlight[data-art="room"]{height:auto}
+.spotlight[data-art="crest"] img,.spotlight[data-art="room"] img{height:auto;display:block}
+
+.eyeline{color:var(--blue);font-size:15px;font-weight:600;margin-bottom:8px}
+#specialDesc{margin-top:9px}
+.keyset{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;margin:18px 0 23px} .keyset span{display:flex;align-items:center;gap:9px;font-size:15px}
+.keyset code{font-size:13px;color:#265ca6;background:#f1f5fb;padding:2px 6px;border-radius:5px} .sampleTool span:last-child{overflow-wrap:normal}
+.panel{background:var(--wash);padding:clamp(62px,7vw,105px) 0}
+.finder{scroll-margin-top:24px;display:grid;grid-template-columns:1fr 1.72fr;background:white;border:1px solid #e0e7f3;border-radius:var(--radius);min-height:442px}
+.chooseTool,.toolBody{padding:clamp(24px,3vw,48px);min-width:0}
+.chooseTool{border-right:1px solid #e6ebf4}
+.chooseTool label{font-weight:570;font-size:15px}
+.selector{margin-top:24px}
+#toolList,.searchField{border:1px solid #c5cedd;border-radius:10px;background:white;padding:11px 14px;width:100%;font-size:16px;margin-top:9px;height:50px}
+.searchField{gap:9px;color:#56637b}
+.searchField input{background:none;border:0;outline:none;width:100%;min-width:0;line-height:1.4;color:var(--ink)}
+.searchField:focus-within{outline:2px solid var(--signal);outline-offset:2px}
+.searchField svg{width:22px;flex-shrink:0}
+#found{font-weight:450;color:var(--sub);font-size:14px}
+#allTools{margin-top:16px}
+#finderHint{margin-top:28px;font-size:15px}
+.toolHead{margin-bottom:4px}
+.toolHead .eyeline{margin:0}
+#purpose{margin:10px 0 18px}
+.field{display:grid;grid-template-columns:minmax(96px,1fr) minmax(100px,1.1fr) minmax(85px,.8fr);gap:8px;font-size:15px;padding:10px 0;align-items:center;border-top:1px solid #e4eaf3}
+.field code{color:#1755ab;font-size:14px}
+.field small{font-size:14px;justify-self:end;color:var(--body);text-align:right}
+.field .options{grid-column:1/-1;font-size:14px;line-height:1.6;color:var(--sub);overflow-wrap:anywhere}
+.field strong{font-weight:550}
+.field mark{background:#ffedaa}
+.extend summary{padding:15px 28px 15px 0}
+#askTool{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.types{border:none;margin-top:16px}
+.types summary{padding-bottom:12px}
+.kindList{display:grid;grid-template-columns:1fr 1fr;column-gap:5%}
+.kindList div{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:12px 2px;border-top:1px solid #dce4f2;font-size:15px}
+.kindList b{font-weight:570}
+.kindList span{color:var(--body)}
+.reading{padding-top:clamp(76px,8vw,130px)}
+.tabs{gap:9px;flex-wrap:wrap;margin:28px 0 20px}
+.tabs button{border:1px solid #c3cede;padding:12px 24px;font-size:16px}
+.way-summary{font-size:17px;margin-bottom:28px}
+#fl-map{display:block;max-width:100%;width:100%;height:auto}
+.method{justify-content:space-between;gap:12px;font-size:15px;margin:16px 0 26px}
+.method code{color:var(--blue)}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:6%;background:var(--wash);padding:clamp(25px,3.6vw,56px);border-radius:var(--radius)}
+.prompt{font-size:clamp(18px,1.5vw,22px);margin:12px 0 22px;line-height:1.65}
+#needs{font-size:15px;margin-top:17px}
+#steps,.before ol{list-style:none;padding:0;counter-reset:n}
+#steps li,.before li{display:flex;align-items:baseline;gap:15px;counter-increment:n;font-size:17px;margin-top:9px}
+#steps li:before,.before li:before{content:counter(n,decimal-leading-zero);font-weight:550;font-size:15px;color:var(--blue)}
+.installation,.before{display:grid;grid-template-columns:1fr 1.32fr;gap:6%;align-items:center}
+.installation{margin-top:clamp(24px,3.2vw,54px);padding:clamp(42px,4.2vw,72px) 0;border-block:1px solid var(--rule)}
+.installation h2,.before h2{font-size:clamp(34px,3.2vw,49px);line-height:1.24}
+.installation .muted{margin:18px 0;max-width:26em}
+.repoLink{font-weight:590;font-size:15px}
+.repoLink span{color:#6985ae}
+.repoLink span:last-child{color:var(--blue)}
+.setupBox{min-width:0;border-radius:var(--radius);background:var(--wash);padding:clamp(20px,2.5vw,36px)}
+.setupTop{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.setupTop b{font-size:18px;font-weight:620}
+#setup{font-size:17px;margin:21px 0;white-space:pre-line;line-height:1.8;overflow-wrap:anywhere;user-select:all}
+.setupNote{color:var(--body);font-size:14px;border-top:1px solid #d9e3f3;padding-top:15px}
+.before{grid-template-columns:1.45fr 1fr;margin-top:62px;border-top:1px solid var(--rule);padding-top:42px}
+.before img{width:100%;height:auto}
+.before h2{margin-bottom:20px}
+.before li{display:block;font-size:16px}
+.before li:before{margin-right:13px}
+#help h2{margin-bottom:28px;font-size:clamp(36px,3.3vw,56px)}
+footer{padding:34px 0 64px;margin-top:84px!important;border-top:1px solid var(--rule);font-size:14px;gap:24px}
+footer a{flex:none}
+.screens{border:0;margin-top:6px}
+.screens summary{color:var(--blue);font-size:16px;padding-top:13px;padding-bottom:13px}
+.screenshots{display:grid;gap:20px;grid-template-columns:1.06fr 1.728fr .75fr}
+.screenshots img{width:100%;display:block;border-radius:12px}
+.screenshots button{border-radius:12px;align-self:start}
+.screenshots span{display:block;text-align:left;font-size:15px;margin:9px 0;color:var(--blue)}
+.screenshots button:hover img{box-shadow:0 4px 18px #173a7030}
+dialog{border:1px solid #dae2ed;padding:14px 18px 20px;max-width:94vw;max-height:94dvh;border-radius:21px;box-shadow:0 15px 48px #0a235535}
+dialog::backdrop{background:#071428a6}
+dialog>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 12px}
+dialog button{border-radius:20px;background:#ebf2ff;color:var(--blue);padding:7px 14px;flex:none;font-size:15px}
+dialog img{max-width:100%;max-height:76dvh;display:block;margin:auto;border-radius:9px}
+@media(max-width:660px){.screenshots{grid-template-columns:1fr 1fr;gap:15px}.screenshots button:nth-child(2){grid-row:2;grid-column:1/-1}.screenshots button:nth-child(3) img{height:auto;object-fit:contain;aspect-ratio:911/860;background:#f3f6ff}.screenshots span{font-size:14px}dialog>div{font-size:14px}}
+.promptSample{border-left:3px solid #94bafe;background:#f5f8fe;margin:18px 0 11px;padding:13px 16px}
+.promptSample span{color:#315988;font-size:14px;font-weight:540;display:block;margin-bottom:3px}
+.promptSample p{font-size:16px}
+#shortFields{margin-top:22px}
+@media(min-width:1540px) and (max-height:1000px){.hero{padding-top:46px}h1{font-size:116px}.shelf{margin-top:62px;--cw:min(15.1vw,25vh)}}
+@media(max-width:1120px){
+ .wrap{width:91%}
+ .liveGrid{grid-template-columns:1.24fr 1fr;gap:3.8vw}
+ .viewBar button{padding:9px 12px}
+ .toggles button{padding:9px 12px}
+ .stage{height:337px}
+ #examples{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px}
+ .sampleTool .thumb{aspect-ratio:1.45}
+ .sampleTool{font-size:15px}
+ .keyset span{font-size:14px;gap:5px;flex-wrap:wrap}
+ .toolBody,.chooseTool{padding:26px}
+}
+@media(max-width:900px){
+ nav{gap:19px}
+ nav a{font-size:14px}
+ header{height:76px}
+ .hero{padding-top:44px}
+ .shelf{--cw:16.9vw;--spread:.85;height:calc(var(--cw)*1.92)}
+ .shot{border-radius:13px}
+ .legend{padding-top:4px}
+ .liveGrid{grid-template-columns:1fr}
+ .stage{height:clamp(380px,54vw,468px)}
+ .planes.flat .plane{transform:scale(1.06)}
+ .controller{padding-top:3px}
+ .properties{display:grid;grid-template-columns:1fr 1fr;gap:0 5%}
+ .swatches{margin-right:5px}
+ .slider input{width:105px}
+ .snippet{margin-top:14px}
+ .finder{grid-template-columns:1fr}
+ .chooseTool{border:none;display:grid;grid-template-columns:1fr 1fr;gap:0 20px;padding-bottom:0}
+ .chooseTool label{grid-row:1;margin:0;align-self:center}
+ .chooseTool .searchField,#toolList{grid-row:2}
+ #finderHint{grid-column:1/-1;margin-top:12px}
+ #allTools{grid-column:1/-1}
+ .field{grid-template-columns:1fr 1fr 1fr}
+ .installation{grid-template-columns:1fr 1.28fr;gap:4%}
+ .installation h2{font-size:30px}
+ .repoLink{font-size:14px}
+ .kindList div{display:grid;gap:2px;justify-content:start}
+ .wide{display:none}
+}
+@media(max-width:740px){
+ nav{display:none}
+ .hero{padding-top:36px}
+ header{height:68px}
+ .cta{padding:11px 17px;font-size:14px}
+ .brand{font-size:16px}
+ .heroText>p{font-size:19px;max-width:92%;margin:auto}
+ .wrap,.heroText{width:90%;margin:auto}
+ h1{font-size:10.8vw;line-height:1.12;letter-spacing:-.055em}
+ .shelf{--cw:23vw;margin-top:42px;height:calc(var(--cw)*2.95)}
+ .shot{transform:translateX(calc(-50% + var(--small)*var(--cw)*1.1*var(--spread))) translateY(calc(var(--cw)*(var(--line)*1.27 + var(--edge)*.135*var(--fan)))) rotate(calc(var(--small)*9deg*var(--fan)))}
+ .shot:is(:hover,:focus-visible) .plate{transform:translateY(-6%) rotate(calc(-1 * var(--small)*9deg*var(--fan))) scale(1.05)}
+ .face small,.face b{display:none}
+ .shot .face{font-size:13px;justify-content:center}
+ .kicker{font-size:14px;gap:8px;margin-bottom:17px}
+ .stage{height:clamp(290px,65vw,402px)}
+ .properties{display:block;margin-top:12px}
+ .slider input{width:125px}
+ .controller{padding-top:13px}
+ #examples{gap:18px 12px}
+ .sampleTool{font-size:14px}
+ .sampleTool .thumb{aspect-ratio:1}
+ #exampleDetail{display:block;min-height:auto;padding-top:19px}
+ .spotlight{margin:0 0 19px;height:268px}
+ .keyset{margin:16px 0;gap:8px 10px}
+ .keyset span{align-items:start;flex-direction:column}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .tabs button{font-size:15px;padding:12px}
+ .plan,.installation,.before{display:flex;flex-direction:column;gap:25px;align-items:stretch}
+ .installation .muted{max-width:none;margin:14px 0}
+ .before img{max-width:302px;order:-1;align-self:center}
+ .plan>div+div{border-top:1px solid #dae3f1;padding-top:24px}
+ .before{margin:38px auto 0}
+ .before li{margin:12px 0 0}
+ .lead{margin:15px 0 27px}
+ h2{font-size:clamp(32px,6.8vw,43px);line-height:1.25}
+ #fl-map{max-width:440px;margin:auto}
+ .showcase{margin-top:52px}
+ .feature{padding:58px 0 68px}
+ .reading{padding-top:72px}
+ .installation h2{font-size:clamp(32px,6.8vw,43px)}
+ .method{justify-content:center}
+ #tech details p,.before li,details p{font-size:15px}
+ .footnote{font-size:14px}
+ .kindList{gap:0 15px}
+ footer{flex-direction:column;align-items:flex-start;margin-top:42px!important;padding-bottom:44px}
+}
+@media(max-width:560px){
+ .hero{padding-top:34px}
+ .heroText>p{font-size:clamp(16px,4.6vw,18px);max-width:none}
+ .heroText>p span{display:block}
+ .version,.legend{font-size:13px}
+ .tease{margin-top:14px;font-size:15px}
+ h1{font-size:11.6vw;margin:10px 0 12px}
+ .shelf{--cw:29vw;height:calc(var(--cw)*2.90);margin-top:34px}
+ .shot{border-radius:11px}
+ .viewBar{gap:0;padding:3px}
+ .viewBar button{font-size:13px;padding:9px 11px}
+ .play{width:11px}
+ .workbench{padding:15px 0 18px;border-radius:18px}
+ .stage{height:clamp(246px,71vw,350px)}
+ .stage>img,.stage>video{height:90%}
+ .plane{border-radius:8px}
+ .planes.flat .plane{transform:scale(1.29)}
+ .toggles{gap:4px}
+ .toggles button{padding:9px 8px;font-size:13px;gap:3px}
+ .toggles button svg{width:14px}
+ .setting code{font-size:12px}
+ .setting select{font-size:16px}
+ #workCaption{font-size:13px;line-height:35px}
+ .muted,.way-summary{font-size:16px}
+ #examples{gap:20px 12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .sampleTool .thumb{border-radius:10px;margin-bottom:8px}
+ .sampleTool[aria-pressed=true] .thumb{box-shadow:0 0 0 2px white,0 0 0 4px var(--signal)}
+ .sampleTool{font-size:13px;letter-spacing:-.02em;overflow-wrap:normal;line-height:1.26}
+ .sampleTool span:last-child{display:block;max-width:min-content}
+ .toolBody,.chooseTool{padding:22px 18px}
+ .chooseTool{display:block;padding-bottom:0}
+ .selector{margin-top:15px!important}
+ #finderHint{font-size:14px}
+ .field{grid-template-columns:minmax(83px,.92fr) minmax(104px,1fr) minmax(65px,.7fr);font-size:14px;gap:6px}
+ .field code{font-size:13px}
+ .field small{font-size:13px}
+ .kindList div{font-size:14px}
+ .copy{padding:13px 17px}
+ .plan{padding:24px 20px}
+ summary{font-size:17px}
+ #fl-map{max-width:100%}
+ .method{margin-bottom:15px}
+ .keyset code{font-size:13px}
+ #setup{font-size:16px}
+ #steps li{font-size:16px}
+ #exCommand{font-size:13px}
+ .before img{max-width:232px}
+ .heroActions{margin-top:20px;gap:20px}
+ .setupTop b{font-size:16px}
+ .setupTop .copy{font-size:14px;padding:11px 14px;min-height:42px}
+}
+@media(max-width:380px){
+ .setupTop b{font-size:14px}
+ .setupTop .copy{gap:6px;padding:10px 11px}
+ .setupBox{padding:16px}
+ .viewBar button{padding:9px 7px;font-size:12px}
+ .toggles button{padding:8px 6px;font-size:12px}
+ .legend{font-size:12px}
+ .field{grid-template-columns:1fr 1fr}
+ .field small{text-align:left;justify-self:start;grid-column:1/-1}
+ .slider input{width:84px}
+ .sampleTool{font-size:12px}
+ .swatches{gap:7px}
+ .swatches button{width:23px}
+ .setting code{display:block;margin:0}
+ .copy{font-size:14px}
+ h2{font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+ *,*:before,*:after{transition:none!important;animation:none!important}
+}
+@media print{header,.copy,.tease,.legend,.toggles,.tabs,.viewBar,footer{display:none}section{page-break-inside:avoid}.hero{padding-top:0}.wrap{width:100%}.shelf{height:35vw}}
+</style>
+</head>
+<body id="top">
+<a href="#install" class="skip">前往安裝教學</a>
+<header>
+ <a class="brand" href="#top" aria-label="Google Flow CLI 首頁"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Flow CLI</a>
+ <nav aria-label="教學目錄"><a href="#labs">實測作品</a><a href="#tools">42 款工具</a><a href="#tech">運作原理</a><a href="#try">創作案例</a></nav>
+ <a class="cta" href="#install">安裝指南 <span aria-hidden="true">↓</span></a>
+</header>
+<main>
+<section class="hero" aria-label="Google Flow CLI 簡介">
+ <div class="heroText">
+  <span class="version">非官方工具 <span>·</span> v0.3.5</span>
+  <h1>Google Flow <b>CLI</b></h1>
+  <p>讓 Agent 操作 42 款 Flow 工具，<wbr><span>從拆圖層到製作動態海報。</span></p>
+  <div class="heroActions">
+   <button class="copy" type="button" data-copy="setup">複製安裝提示</button>
+   <a class="tease" href="https://github.com/Toolsai/Google-Flow-CLI" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+ <div class="shelf" role="group" aria-label="選一張設計配圖，查看工具參數"><button class="shot" style="--dx:-2.5;--rise:0.426;--px:0.29%;--py:1%;--small:-1;--line:0;--edge:1" data-tool="Image Editor" aria-label="香港電車，Image Editor，32 個欄位"><span class="plate"><span class="face"><span>圖片編輯<small>32 個欄位</small></span><b>↗</b></span></span></button><button class="shot" style="--dx:-1.5;--rise:0.142;--px:50%;--py:1%;--small:0;--line:0;--edge:0" data-tool="Sticker Maker" aria-label="太空貓，Sticker Maker，17 個欄位"><span class="plate"><span class="face"><span>貼紙製作<small>17 個欄位</small></span><b>↗</b></span></span></button><button class="shot" style="--dx:-0.5;--rise:0.000;--px:99.71%;--py:1%;--small:1;--line:0;--edge:1" data-tool="Image Extract" aria-label="紙飛機，Image Extract，5 個欄位"><span class="plate"><span class="face"><span>圖層拆解<small>5 個欄位</small></span><b>↗</b></span></span></button><button class="shot" style="--dx:0.5;--rise:0.000;--px:0.29%;--py:99%;--small:-1;--line:1;--edge:1" data-tool="Blob Tracking" aria-label="滑板追蹤，Blob Tracking，16 個欄位"><span class="plate"><span class="face"><span>畫面追蹤<small>16 個欄位</small></span><b>↗</b></span></span></button><button class="shot" style="--dx:1.5;--rise:0.142;--px:50%;--py:99%;--small:0;--line:1;--edge:0" data-tool="Poster Designer" aria-label="海邊階梯，Poster Designer，20 個欄位"><span class="plate"><span class="face"><span>海報設計<small>20 個欄位</small></span><b>↗</b></span></span></button><button class="shot" style="--dx:2.5;--rise:0.426;--px:99.71%;--py:99%;--small:1;--line:1;--edge:1" data-tool="DepthWarp 4D" aria-label="水母，DepthWarp 4D，11 個欄位"><span class="plate"><span class="face"><span>影片景深<small>11 個欄位</small></span><b>↗</b></span></span></button></div>
+ <div class="legend">點選封面配圖，查看對應工具參數</div>
+</section>
+<section id="install" class="wrap installation" aria-labelledby="install-title">
+ <div>
+  <div class="kicker"><span class="pip red"></span> macOS · Windows · Linux</div>
+  <h2 id="install-title">貼一句話，<br>讓 Agent 幫你安裝。</h2>
+  <p class="muted">把提示貼給電腦上的 Codex 或 Claude Code。允許它執行指令後，它會安裝 CLI 和 Skill，帶你開始創作。</p>
+  <a class="repoLink" href="https://github.com/Toolsai/Google-Flow-CLI" target="_blank" rel="noopener noreferrer">GitHub <span>/</span> Toolsai <span>/</span> Google-Flow-CLI <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="setupBox">
+  <div class="setupTop"><b>貼給 Agent</b><button class="copy" type="button" data-copy="setup">複製安裝提示</button></div>
+  <p id="setup">請從 https://github.com/Toolsai/Google-Flow-CLI
+按照 docs/INSTALL.md 幫我安裝 Google Flow CLI 和 Skill。
+確認有 42 款工具和 4 個案例，打開互動教學，帶我做第一件作品。</p>
+  <p class="setupNote">首次安裝需要連網。開始製作時，由你登入 Google 並確認點數。</p>
+ </div>
+</section>
+<section class="wrap feature" id="labs">
+ <div class="kicker"><span class="pip"></span> Nano Banana 3 <span>／</span> 實測作品</div>
+ <h2>一張海報，拆出四層。<br>再讓電車飛起來。</h2>
+ <p class="lead">CLI 先用 Image Extract 拆出四張圖，再用 Parallax Poster 做成短片。<br class="wide">你可以親手拉開圖層，或直接播放 Flow 輸出的 6 秒成片。</p>
+ <div class="liveGrid">
+  <div class="workbench">
+   <div class="viewBar" role="group" aria-label="作品預覽">
+    <button data-view="original">原圖</button>
+    <button data-view="Explode" aria-pressed="true">展開圖層</button>
+    <button data-view="2D View">平面合成</button>
+    <button data-view="film"><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 L15 8 L3 15Z"/></svg>看成片</button>
+   </div>
+   <div id="stage" class="stage">
+    <img id="original" src="assets/original.webp" alt="海港上空，一把紅傘吊着一部藍色電車，左邊有時鐘" hidden>
+    <div id="planes" class="planes" role="img" aria-label="海港、時鐘、紙傘和電車四層展開"><span id="plane0" class="plane" style="--layer:-1.5"><img alt="" src="assets/p0.webp"></span><span id="plane1" class="plane" style="--layer:-0.5"><img alt="" src="assets/p1.webp"></span><span id="plane2" class="plane" style="--layer:0.5"><img alt="" src="assets/p2.webp"></span><span id="plane3" class="plane" style="--layer:1.5"><img alt="" src="assets/p3.webp"></span></div>
+    <video id="movie" aria-label="海港電車實測成片，6 秒無聲" poster="assets/frame.webp" controls playsinline preload="none" hidden src="assets/harbour.mp4"></video>
+   </div>
+   <div class="toggles" id="toggles" role="group" aria-label="在本機顯示或隱藏各層"><button data-layer="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>海港</button><button data-layer="1" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>時鐘</button><button data-layer="2" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>紙傘</button><button data-layer="3" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>電車</button></div>
+   <p id="workCaption" hidden></p>
+  </div>
+  <div class="controller">
+   <div class="pickHead"><h3>Image Extract</h3><span>5 個欄位</span></div>
+   <p class="muted">選好原圖後，另外四個設定都能用指令控制。</p>
+   <div class="properties">
+    <div class="setting"><span>原圖 <code>image</code></span><span class="sample"><img src="assets/original.webp" alt="">海港電車</span></div>
+    <label class="setting"> <span>匯出範圍 <code>layers</code></span><select id="layerLimit" aria-label="匯出範圍"><option value="all">全部圖層</option><option value="foreground">只取前景</option><option value="background">只取背景</option></select></label>
+    <label class="setting"><span>預覽視圖 <code>view</code></span><select id="perspective" aria-label="預覽視圖"><option value="Explode">展開圖層</option><option value="2D View">平面合成</option></select></label>
+    <label class="setting"><span>圖層間距 <code>depth</code></span><span class="slider"><input aria-label="圖層間距" type="range" min="0" max="100" value="70" id="depth"><output for="depth" id="distance">70%</output></span></label>
+    <div class="setting"><span>預覽底色 <code>paper</code></span><div class="swatches" role="group" aria-label="預覽底色"><button aria-label="霧藍" title="霧藍 #EDF3FF" data-color="#EDF3FF" style="--c:#EDF3FF"></button><button aria-label="米黃" title="米黃 #FFF3CF" data-color="#FFF3CF" style="--c:#FFF3CF"></button><button aria-label="粉紅" title="粉紅 #FFE9E9" data-color="#FFE9E9" style="--c:#FFE9E9"></button><button aria-label="薰衣草紫" title="薰衣草紫 #EDE5FF" data-color="#EDE5FF" style="--c:#EDE5FF"></button><button aria-label="淺灰" title="淺灰 #F0F1F4" data-color="#F0F1F4" style="--c:#F0F1F4"></button></div></div>
+   </div>
+   <div class="actions"><button type="button" class="copy" data-copy="exRequest">複製給 Agent</button><button class="textlink" id="reset">還原設定</button></div>
+   <details class="snippet"><summary>查看對應提示與 CLI 指令</summary>
+    <p id="exRequest"></p><code id="exCommand"></code>
+    <p>實際使用時，請把 PROJECT_ID 和 IMAGE_ID 換成你的專案和圖片編號。這條指令只檢查設定。</p>
+    <button type="button" class="copy" data-copy="exCommand">複製預覽指令</button>
+   </details>
+  </div>
+ </div>
+ <p class="footnote">本頁用實測檔案模擬展開效果，調整設定不會連線或扣點。個別圖層的開關只供檢視。Flow 會補畫遮擋處，這次在時鐘頂部多畫了一個吊環。</p>
+ <details class="screens"><summary>看 Flow 實測截圖，也看看電車怎樣變成紙龍</summary>
+  <p>第一張截圖顯示 Image Extract 的深度滑桿。這幅海報也曾用來試另一款工具 Mask Magic。CLI 用 <code>brush</code> 設定筆刷大小，以 <code>selection</code> 指定選區，讓 Flow 把電車換成紙龍。點圖可以放大。</p>
+  <div class="screenshots">
+   <button data-zoom="Image Extract 的圖層視圖"><img loading="lazy" src="assets/image-extract.webp" alt="Image Extract 的圖層視圖"><span>展開四個圖層 ↗</span></button>
+   <button data-zoom="Mask Magic 的筆刷選區"><img loading="lazy" src="assets/mask-magic.webp" alt="Mask Magic 的筆刷選區"><span>塗出電車輪廓 ↗</span></button>
+   <button data-zoom="紅傘下的紙龍"><img loading="lazy" src="assets/red-dragon.webp" alt="紅傘下的紙龍"><span>局部改圖成品 ↗</span></button>
+  </div>
+ </details>
+ <dialog id="photo" aria-label="放大工具截圖"><div><strong id="zoomTitle"></strong><button id="dismiss" aria-label="關閉大圖">關閉 ×</button></div><img id="large" alt=""></dialog>
+ <div class="showcase">
+  <h3>8 款工具，88 個參數欄位</h3>
+  <p class="muted">選一件實測作品，看看你可以控制哪些細節。</p>
+  <div id="examples" role="group" aria-label="八款工具的實測作品"><button class="sampleTool" data-example="Image Extract" aria-label="Image Extract，把海港、時鐘、紙傘和電車拆開"><span class="thumb"><img alt="" src="assets/original.webp" loading="lazy"></span><span>Image Extract</span></button><button class="sampleTool" data-example="Parallax Poster" aria-label="Parallax Poster，讓四個圖層前後移動"><span class="thumb"><img alt="" src="assets/frame.webp" loading="lazy"></span><span>Parallax Poster</span></button><button class="sampleTool" data-example="Sticker Maker" aria-label="Sticker Maker，沿着車身畫出一張貼紙"><span class="thumb"><img alt="" src="assets/cutout.webp" loading="lazy"></span><span>Sticker Maker</span></button><button class="sampleTool" data-example="SVG Editor" aria-label="SVG Editor，讓徽章上的車號可以再改"><span class="thumb"><img alt="" src="assets/crest.webp" loading="lazy"></span><span>SVG Editor</span></button><button class="sampleTool" data-example="Collage" aria-label="Collage，把兩張透明前景寄上明信片"><span class="thumb"><img alt="" src="assets/collage.webp" loading="lazy"></span><span>Collage</span></button><button class="sampleTool" data-example="Image Brush" aria-label="Image Brush，用整張夜景照片畫一條螺旋"><span class="thumb"><img alt="" src="assets/brush.webp" loading="lazy"></span><span>Image Brush</span></button><button class="sampleTool" data-example="Blueprint Editor" aria-label="Blueprint Editor，把書房改成海港候車室"><span class="thumb"><img alt="" src="assets/room.webp" loading="lazy"></span><span>Blueprint Editor</span></button><button class="sampleTool" data-example="Form Fill" aria-label="Form Fill，把「27」壓成金屬圖案"><span class="thumb"><img alt="" src="assets/metal.webp" loading="lazy"></span><span>Form Fill</span></button></div>
+  <div id="exampleDetail" aria-live="polite">
+   <div class="spotlight"><img id="workZoom" alt="海港電車原圖"></div>
+   <div><p class="eyeline" id="specialName"></p><h4 id="specialTitle"></h4><p id="specialDesc"></p>
+    <div class="keyset" id="specialKeys"></div><button id="specialOpen" class="textlink">查看參數</button></div>
+  </div>
+ </div>
+</section>
+<section id="tools" class="panel">
+ <div class="wrap">
+  <div class="kicker"><span class="pip red"></span> 工具與參數</div>
+  <h2>42 款工具，<wbr>410 個參數欄位。</h2>
+  <p class="lead">從色碼、座標到手繪路徑，共有 <strong>17 種輸入類型</strong>。<br class="wide">例如「把標題移到左上角」，Agent 可以直接把這個位置交給 CLI。</p>
+  <div class="finder">
+   <div class="chooseTool"><label for="search">搜尋工具或設定</label><div class="searchField"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="試試「圖層」或 crop" autocomplete="off"></div>
+   <label class="selector" for="toolList"><span>選擇工具</span><span id="found" aria-live="polite"></span></label>
+   <select id="toolList"></select>
+   <button class="textlink" id="allTools" hidden>顯示全部工具</button>
+   <p id="finderHint">欄位按工具逐款相加。同名欄位合併後有 238 個名稱，例如兩款工具都用到 image，便算兩個欄位、一個名稱。</p>
+   </div>
+   <div class="toolBody">
+    <div id="toolDetail">
+     <div class="toolHead"><span class="eyeline" id="cnName"></span><span id="toolTotal"></span></div>
+     <h3 id="enName"></h3><p class="muted" id="purpose"></p>
+     <div class="promptSample"><span>試試這句</span><p id="promptLine"></p></div>
+     <button type="button" class="textlink" id="askTool" data-copy="toolText">複製這款工具的提示詞</button><p id="toolText" class="visually"></p>
+     <div id="shortFields"></div>
+     <details class="extend"><summary id="longLabel"></summary><div id="longFields"></div></details>
+
+    </div>
+    <div id="empty" hidden><h3>找不到相符工具</h3><p>可以改用「貼紙」、「影片」或英文參數名稱。</p></div>
+   </div>
+  </div>
+  <details class="types"><summary>17 種輸入類型分別是甚麼？</summary>
+   <p>410 個欄位中，有 113 個提供固定選項。工具可以接受的選項各有不同。以下每個欄位只計一次。</p>
+   <div class="kindList"><div><b>圖庫素材 · 41</b><span>圖片或影片，可來自上一步</span></div><div><b>本機檔案 · 6</b><span>電腦上的檔案路徑</span></div><div><b>文字或選項 · 141</b><span>例如提示詞、字型或畫幅</span></div><div><b>多行文字 · 1</b><span>1 至 20 個鏡頭的描述</span></div><div><b>提示詞分支 · 1</b><span>1 至 20 組，每組 1 至 8 步</span></div><div><b>色碼 · 19</b><span>例如 #1A73E8</span></div><div><b>座標 · 5</b><span>畫面中心寫成 [0.5, 0.5]</span></div><div><b>矩形選框 · 3</b><span>左上角與右下角的座標</span></div><div><b>筆劃或拖曳 · 17</b><span>一串座標，最多 4,096 點</span></div><div><b>比例 · 110</b><span>0 至 1，代表滑桿的相對位置</span></div><div><b>像素尺寸 · 2</b><span>4 至 512 像素</span></div><div><b>標籤位移 · 2</b><span>以 5 像素為一步，範圍 ±2,045</span></div><div><b>旋鈕調節 · 10</b><span>垂直拖動 ±145 像素，正值增加</span></div><div><b>秒數 · 10</b><span>0.1 至 120 秒</span></div><div><b>整數數值 · 3</b><span>1 至 300，例如印刷份數</span></div><div><b>每場鏡頭數 · 1</b><span>1 至 20 個鏡頭</span></div><div><b>開關 · 38</b><span>開啟或關閉功能</span></div></div>
+  </details>
+ </div>
+</section>
+<section id="tech" class="wrap reading">
+ <div class="kicker"><span class="pip yellow"></span> 運作原理</div>
+ <h2>從一句話，到一個檔案。</h2>
+ <p class="lead">Agent 選工具、填參數。CLI 先檢查設定，再操作 Flow 或你電腦上的程式。<br class="wide">選一個例子，看看每一步由誰完成。</p>
+ <div class="tabs" role="group" aria-label="比較運作方式">
+  <button data-way="transition" aria-pressed="true">影片過場</button><button data-way="credits">查詢點數</button><button data-way="tracking">畫面追蹤</button><button data-way="local">離線混音</button>
+ </div>
+ <p class="way-summary" aria-live="polite" id="way-summary"></p>
+ <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="544" viewBox="0 0 1200 544" role="img" aria-labelledby="fl-title fl-info" id="fl-map">
+<title id="fl-title">CLI 如何協助製作過場影片</title>
+<desc id="fl-info">你同意報價後，Flow 網頁準備素材，CLI 送出一次請求並核對作品後下載。</desc>
+<defs>
+<style>
+#fl-map text{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+#fl-map path,#fl-map rect{stroke-linecap:round;stroke-linejoin:round}
+</style><g id="fl-base" stroke="#4c6e9f" stroke-width=".95">
+        <path d="M0 79h132l2 3H2Z M132 0l2 3v79l-2-3Z" fill="#cfe0ff"/>
+        <path d="M0 0h132v79H0Z" fill="#ffffff"/>
+      </g>
+      <g id="fl-chrome">
+        <use href="#fl-base"/>
+        <path d="M1 1H131V14H1Z" fill="#cfe0ff"/>
+        <path d="M0 14H132" stroke="#7594c9"/>
+        <g fill="#4c6e9f"><circle cx="8" cy="7" r="1.6"/><circle cx="14" cy="7" r="1.6"/><circle cx="20" cy="7" r="1.6"/></g>
+        <rect x="34" y="4" width="73" height="6" rx="3" fill="#ffffff" stroke="#7594c9" stroke-width=".75"/>
+        <path d="M116 7H124" stroke="#4c6e9f" stroke-width="1.3"/>
+      </g>
+      <g id="fl-crane" stroke="#a93f25" stroke-width=".9">
+        <path d="M-25 -9L-10 -5L1 -20L4 1L16 -10L25 -6L17 -5L9 7L-2 14Z" fill="#f17c46"/>
+        <path d="M-25 -9L9 7L-2 14Z M-10 -5L4 1L1 -20Z" fill="#fbbc04"/>
+        <path d="M4 1L-2 14L9 7" fill="#f17c46"/>
+      </g>
+      <g id="fl-coin" stroke="#a93f25" stroke-width=".9">
+        <path d="M-16 0a16 8 0 0 0 32 0v5a16 8 0 0 1 -32 0Z" fill="#fbbc04"/>
+        <ellipse rx="16" ry="8" fill="#f17c46"/>
+        <ellipse rx="9" ry="4" fill="#fbbc04" stroke="none"/>
+      </g>
+      <g id="fl-stack">
+        <use href="#fl-coin" y="9"/><use href="#fl-coin" y="2"/><use href="#fl-coin" y="-5"/>
+      </g>
+      <g id="fl-check">
+        <circle r="13" fill="#4285f4" stroke="#174ea6"/>
+        <path d="M-6 0L-1 5L7 -5" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+      </g>
+      <g id="fl-prompt">
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-base"/>
+          <path d="M10 11H122V45H10Z" fill="#e1ecff"/>
+          <path d="M11 55H74M11 63H92M11 71H53" stroke="#4c6e9f" stroke-width="1.65"/>
+          <path d="M105 52L123 61L105 71L108 62L116 61L108 60Z" fill="#4285f4" stroke="#174ea6" stroke-width=".9"/>
+        </g>
+        <path d="M116 68L140 81L130 84L125 94Z" fill="#ffffff" stroke="#174ea6" stroke-width="1.25"/>
+      </g>
+      <g id="fl-askVideo">
+        <use href="#fl-prompt"/>
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-cloudlet" transform="translate(43 28) scale(.77)"/>
+          <path d="M66 28H78L74 24M78 28L74 32" fill="none" stroke="#174ea6" stroke-width="1.25"/>
+          <use href="#fl-plane" transform="translate(101 29) scale(.76)"/>
+        </g>
+      </g>
+      <g id="fl-askRead">
+        <use href="#fl-prompt"/><use href="#fl-stack" transform="translate(85 40) scale(.86)"/>
+        <path d="M110 36c0-8 14-8 14 0 0 5-8 5-8 10M116 51v.6" fill="none" stroke="#174ea6" stroke-width="2.3"/>
+      </g>
+      <g id="fl-askTrack">
+        <use href="#fl-prompt"/>
+        <use href="#fl-crane" transform="translate(109 47) rotate(9) scale(1.1)"/>
+      </g>
+      <g id="fl-cli" transform="matrix(1 .25 -.55 .68 51 11)">
+        <use href="#fl-chrome"/>
+        <path d="M5 19H127V74H5Z" fill="#e1ecff"/>
+        <path d="M15 28l6 5-6 5M26 38h10" stroke="#174ea6" stroke-width="2.1" fill="none"/>
+        <path d="M43 33H65M73 33H106M44 47H91" stroke="#174ea6" stroke-width="2.1"/>
+        <path d="M14 47H35M14 59H63M71 59H80" stroke="#4c6e9f" stroke-width="1.7"/>
+        <path d="M87 54H93V64H87Z" fill="#1a73e8"/>
+      </g>
+      <g id="fl-login">
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-chrome"/>
+          <circle cx="39" cy="46" r="21" fill="#e1ecff" stroke="#1a73e8"/>
+          <circle cx="39" cy="40" r="7.4" fill="#1a73e8"/>
+          <path d="M26 58Q39 39 52 58Q40 69 26 58Z" fill="#1a73e8"/>
+          <path d="M73 33H116M73 46H106M73 59H97" stroke="#4c6e9f" stroke-width="1.7"/>
+        </g>
+        <path d="M129 56Q139 66 150 66V79Q150 93 129 103Q108 93 108 79V66Q119 66 129 56Z" fill="#e1ecff" stroke="#174ea6" stroke-width="1.2"/>
+        <path d="M119 80l7 6 13-14" fill="none" stroke="#174ea6" stroke-width="2.3"/>
+      </g>
+      <g id="fl-prep" transform="matrix(1 .25 -.55 .68 51 11)">
+        <use href="#fl-chrome"/>
+        <path d="M8 21H57V53H8Z M74 21H124V53H74Z" fill="#e1ecff" stroke="#7594c9"/>
+        <use href="#fl-cloudlet" transform="translate(38 37) scale(.7)"/>
+        <use href="#fl-plane" transform="translate(99 37) scale(.9)"/>
+        <path d="M61 37H70L66 33M70 37L66 41" fill="none" stroke="#174ea6" stroke-width="1.4"/>
+        <path d="M8 60H55V70H8Z M77 60H124V70H77Z" fill="#e1ecff" stroke="#174ea6" stroke-width=".85"/>
+        <path d="M56 60H76V70H56Z" fill="#fbbc04"/>
+        <path d="M66 55V74" stroke="#174ea6" stroke-width="1.2"/>
+      </g>
+      <g id="fl-inactive">
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-chrome"/>
+          <rect x="12" y="23" width="39" height="44" fill="#cfe0ff"/>
+          <path d="M61 27H114M61 39H102M61 51H113M61 63H91" stroke="#7594c9" stroke-width="2"/>
+          <path d="M24 36L40 53M40 36L24 53" stroke="#4c6e9f" stroke-width="1.6"/>
+        </g>
+        <circle cx="128" cy="79" r="18" fill="#e1ecff" stroke="#174ea6"/>
+        <path d="M120 79L136 79V90H120Z" fill="#4285f4" stroke="#174ea6"/>
+        <path d="M123 78V75a5 5 0 0 1 10 0v3" stroke="#174ea6" stroke-width="1.5" fill="none"/>
+      </g>
+      <g id="fl-trackprep" transform="matrix(1 .25 -.55 .68 51 11)">
+        <use href="#fl-chrome"/>
+        <path d="M8 21H83V70H8Z" fill="#e1ecff"/>
+        <use href="#fl-crane" transform="translate(54 46)"/>
+        <path d="M91 28H124M91 44H124M91 60H124" stroke="#4c6e9f" fill="none" stroke-width="1.2"/>
+        <g stroke="#174ea6" fill="#1a73e8">
+          <circle cx="103" cy="28" r="4.5"/><circle cx="117" cy="44" r="4.5"/><circle cx="98" cy="60" r="4.5"/>
+        </g>
+      </g>
+      <g id="fl-rack" stroke="#4c6e9f" stroke-width=".9">
+        <path d="M9 5L48 -11L170 13L132 32Z" fill="#ffffff"/>
+        <path d="M9 5L132 32V45L9 18Z" fill="#cfe0ff"/>
+        <path d="M132 32L170 13V26L132 45Z" fill="#cfe0ff"/>
+        <path d="M20 14L45 19M50 20L66 24" stroke="#4c6e9f" stroke-width="1.5"/>
+        <circle cx="111" cy="34" r="2.2" fill="#1a73e8" stroke="none"/>
+        <circle cx="120" cy="36" r="2.2" fill="#fbbc04" stroke="none"/>
+      </g>
+      <g id="fl-cloud">
+        <use href="#fl-rack" transform="translate(3 57)"/>
+        <use href="#fl-rack" transform="translate(3 39)"/>
+        <path d="M77 53C59 53 52 26 75 21C82 -2 116 1 122 24C149 23 149 53 129 53Z" fill="#e1ecff" stroke="#174ea6" stroke-width="1.2"/>
+      </g>
+      <g id="fl-movie">
+        <use href="#fl-cloud"/>
+        <path d="M94 19L114 32L94 43Z" fill="#4285f4" stroke="#174ea6"/>
+      </g>
+      <g id="fl-balance">
+        <use href="#fl-cloud"/>
+        <use href="#fl-stack" transform="translate(102 30) scale(.85)"/>
+      </g>
+      <g id="fl-track">
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-chrome"/>
+          <path d="M7 20H125V72H7Z" fill="#e1ecff"/>
+          <path d="M9 53Q23 40 37 46T60 43" stroke="#174ea6" stroke-dasharray="3 4" fill="none" stroke-width="1.25"/>
+          <use href="#fl-crane" transform="translate(83 46) scale(1.17)"/>
+          <path d="M54 37V25H68M92 25H110V37M110 54V66H92M68 66H54V54" stroke="#174ea6" stroke-width="1.8" fill="none"/>
+        </g>
+      </g>
+      <g id="fl-file">
+        <path d="M9 78L42 29L160 59L126 109Z" stroke="#4c6e9f" fill="#cfe0ff" stroke-width=".85"/>
+        <g transform="matrix(1 .25 -.55 .68 49 8)">
+          <use href="#fl-base"/>
+          <path d="M6 13H126V65H6Z" fill="#e1ecff"/>
+          <path d="M7 7H126M7 72H126" stroke="#4c6e9f" stroke-width="2.35" stroke-dasharray="4 7"/>
+        </g>
+      </g>
+      <g id="fl-mp4">
+        <use href="#fl-file"/>
+        <g transform="matrix(1 .25 -.55 .68 49 8)">
+          <path d="M7 54L42 39L54 54V26H65V54H80V36H88V54H125" fill="none" stroke="#7594c9"/>
+          <use href="#fl-plane" transform="translate(67 38) scale(1.38)"/>
+        </g>
+        <use href="#fl-check" transform="translate(146 79)"/>
+      </g>
+      <g id="fl-webm">
+        <use href="#fl-file"/>
+        <g transform="matrix(1 .25 -.55 .68 49 8)">
+          <use href="#fl-crane" transform="translate(76 39) scale(1.08)"/>
+          <rect x="52" y="20" width="52" height="39" fill="none" stroke="#174ea6" stroke-width="1.25"/>
+          <path d="M37 20H52" stroke="#174ea6" stroke-width="3.5"/>
+        </g>
+        <use href="#fl-check" transform="translate(146 79)"/>
+      </g>
+      <g id="fl-answer">
+        <g transform="matrix(1 .25 -.55 .68 51 11)">
+          <use href="#fl-base"/>
+          <path d="M11 11H121V25H11Z" fill="#e1ecff"/>
+          <path d="M12 38H62M12 50H76M12 62H49" stroke="#4c6e9f" stroke-width="1.7"/>
+          <path d="M88 37L89 60H119V37Z" fill="#f17c46"/>
+        </g>
+        <use href="#fl-stack" transform="translate(128 66)"/>
+        <use href="#fl-check" transform="translate(147 82) scale(.85)"/>
+      </g>
+
+<g id="fl-cloudlet" stroke="#4285f4" stroke-width="1.3">
+ <circle cx="11" cy="-8" r="10" fill="#fbbc04" stroke="none"/>
+ <path d="M-14 11C-27 11-26-6-14-6C-11-21 9-17 10-6C25-7 25 11 13 11Z" fill="white"/>
+</g>
+<g id="fl-plane">
+ <path d="M-28 -6L28 -15L-3 15L-12 5Z" fill="#EA4335"/>
+ <path d="M-12 5L28 -15L-6 1L-11 12Z" fill="#b62322"/>
+ <path d="M-6 1L28 -15L-3 15Z" fill="#ef5544"/>
+</g>
+<path id="fl-wave" d="M0 0v-4m6 11v-14m6 20v-26m6 24V-11m6 17V-6m6 10V-4m6 14v-20m6 25V-15m6 23V-8m6 12V-4" stroke="currentColor" stroke-width="3.6" fill="none"/>
+<g id="fl-askMix"><use href="#fl-prompt"/><use href="#fl-wave" color="#da4034" transform="translate(69 38) rotate(14) scale(1 .64)"/></g>
+<g id="fl-low" transform="matrix(1 .25 -.55 .68 51 11)">
+ <use href="#fl-chrome"/><use href="#fl-wave" color="#da4034" transform="translate(16 43) scale(1.83 1.25)"/>
+ <path d="M12 67H120" stroke="#7692ba" stroke-width="2"/>
+</g>
+<g id="fl-high" transform="matrix(1 .25 -.55 .68 51 11)">
+ <use href="#fl-chrome"/><use href="#fl-wave" color="#1967d2" transform="translate(14 44) scale(.9 1.5)"/>
+ <use href="#fl-wave" color="#1967d2" transform="translate(68 44) scale(.9 1.5)"/>
+ <path d="M12 67H120" stroke="#7692ba" stroke-width="2"/>
+</g>
+<g id="fl-mix" transform="matrix(1 .25 -.55 .68 51 11)">
+ <use href="#fl-chrome"/><use href="#fl-wave" color="#da4034" transform="translate(14 32) scale(1.45 .75)"/>
+ <use href="#fl-wave" color="#1967d2" transform="translate(40 60) scale(1.45 .75)"/>
+ <path d="M12 46H120" stroke="#7692ba" stroke-width="1"/>
+</g>
+<g id="fl-wav">
+ <use href="#fl-file"/><use href="#fl-wave" color="#1967d2" transform="matrix(1.75 .438 -.55 .68 45 38)"/>
+ <use href="#fl-check" transform="translate(146 79)"/>
+</g>
+<marker id="fl-pointer" markerWidth="8" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="#5085dc" stroke-width="1.5"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f2f6ff" rx="22"/>
+<g id="fl-lines" fill="none" stroke="#5085dc" stroke-width="2.5" marker-end="url(#fl-pointer)">
+ <path d="M321 97H453"/><path d="M702 97H834"/>
+ <path d="M1082 97H1114Q1144 97 1144 127V327Q1144 357 1114 357H1082"/>
+ <path d="M834 357H702"/><path d="M453 357H321"/>
+</g>
+<g id="fl-mobile" stroke="#5085dc" stroke-width="2" marker-end="url(#fl-pointer)" display="none"><path d="M81 109v21"/><path d="M81 231v21"/><path d="M81 353v21"/><path d="M81 475v21"/><path d="M81 597v21"/></g>
+<g class="fl-item" transform="translate(200 27)" text-anchor="middle">
+  <use href="#fl-askVideo" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">01　</tspan><tspan>你描述過場效果</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">「讓紙飛機飛出雲層」</text>
+</g>
+<g class="fl-item" transform="translate(580 27)" text-anchor="middle">
+  <use href="#fl-cli" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">02　</tspan><tspan>Agent 執行 CLI 指令</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">套用你同意的點數上限</text>
+</g>
+<g class="fl-item" transform="translate(960 27)" text-anchor="middle">
+  <use href="#fl-login" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">03　</tspan><tspan>CLI 確認帳戶已登入</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">使用專用的背景瀏覽器</text>
+</g>
+<g class="fl-item" transform="translate(960 287)" text-anchor="middle">
+  <use href="#fl-prep" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">04　</tspan><tspan>Flow 網頁準備首尾幀</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">CLI 核對影片次序和報價</text>
+</g>
+<g class="fl-item" transform="translate(580 287)" text-anchor="middle">
+  <use href="#fl-movie" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">05　</tspan><tspan>CLI 送出一次請求</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">Google Flow 生成過場</text>
+</g>
+<g class="fl-item" transform="translate(200 287)" text-anchor="middle">
+  <use href="#fl-mp4" transform="translate(-111 0) scale(1.17)"/>
+  <text y="174" fill="#152337" font-weight="600" font-size="25"><tspan font-weight="500" fill="#175fbf">06　</tspan><tspan>CLI 核對作品並下載</tspan></text>
+  <text y="213" fill="#414e67" font-size="22">取得 8 秒過場 MP4</text>
+</g>
+</svg>
+
+ <div class="method"><span id="way-name"></span><code id="way-command"></code></div>
+ <details><summary>CLI 如何直接控制 Flow？</summary><p>以查餘額為例，CLI 確認登入後，能直接透過 HTTP 傳送請求和讀取結果。製作 8 秒過場時，Flow 網頁先準備素材，CLI 再核對專案和報價、提交請求，並用作品編號確認下載的是這一次的影片。</p><p>畫筆、拖曳和畫布預覽仍由 CLI 透過背景瀏覽器操作。這些功能依賴 Google 的網頁和登入狀態，並非 42 個公開 API。</p></details>
+ <details><summary>Agent 如何避免填錯參數？</summary><p>每款工具都有一份電腦可讀的參數表（JSON Schema）。Agent 能讀取欄位類型、可選值和預設值。CLI 也會檢查組合，例如「局部重繪」需要同時有筆劃範圍和重繪指示。</p><p>Agent 可以直接執行 CLI，也能透過 MCP 讀取工具和執行操作。0.3.5 的 119 項 MCP 操作已包括這 42 款工具。</p></details>
+ <details><summary>如何把幾款工具接成同一個工作流程？</summary><p>工作流程可以把上一步輸出的檔案交給下一步。例如先製作貼紙，再把透明圖交給 Collage 排版，最後在本機加上可編輯的 SVG 標題。CLI 會記錄進度，方便中斷後接續。若上次提交結果不明，請先查工作狀態。</p></details>
+</section>
+<section id="try" class="wrap reading">
+ <div class="kicker"><span class="pip"></span> 創作案例</div>
+ <h2>你想做哪一件作品？</h2>
+ <p class="lead">安裝後開新對話，把提示交給 Agent。四個案例都先規劃，等你確認才製作。</p>
+ <div class="tabs" role="group" aria-label="挑選一個案例"><button data-case="product" aria-pressed="true">商品短片</button><button data-case="cover">貼紙封面</button><button data-case="layers">海報拆層</button><button data-case="chimes">離線混音</button></div>
+ <div class="plan">
+  <div><p class="eyeline">交給 Agent</p><p class="prompt" id="request"></p><button class="copy" data-copy="request">複製提示詞</button></div>
+  <div aria-live="polite"><p class="eyeline">建議步驟</p><ol id="steps"></ol><p id="needs"></p></div>
+ </div>
+</section>
+<section id="first" class="wrap before">
+ <div><h2>第一次正式製作</h2><ol><li><strong>你自己登入。</strong>請 Agent 說明會打開哪個瀏覽器，密碼和驗證碼由你輸入。</li><li><strong>確認素材和報價。</strong>指定專案、可上傳的檔案和點數上限。費用不明時先停下來。</li><li><strong>收到成品後核對。</strong>請 Agent 提供檔案位置和用量。短片要檢查片長和聲音，拆層要檢查透明度。</li></ol>
+ <a href="#install" class="tease">查看安裝提示 <span aria-hidden="true">↑</span></a></div>
+ <img src="assets/sky.webp" alt="紅紙飛機飛出三層藍天畫面" loading="lazy">
+</section>
+<section class="wrap reading" id="help">
+ <h2>常見問題</h2>
+ <details><summary>可以自己安裝嗎？</summary><p>核對分享來源後，把完整 ZIP 解壓，執行對應平台的 Install-Mac.command、Install-Windows.bat 或 Install-Linux.sh。Windows 版本已在相容環境測試，仍待原生桌面驗收。</p></details>
+ <details><summary>Skill 是甚麼？Agent 沒找到怎麼辦？</summary>
+<p>Skill 是給 Agent 的操作指南，內有案例和注意事項。安裝器已將它放到本機 Codex 和 Claude Code 的個人資料夾。試試開新對話，Codex 輸入 <code>$google-flow-cli</code>，Claude Code 輸入 <code>/google-flow-cli</code>，再加上你的要求。</p>
+<p>其他能使用本機檔案的 Agent 可以直接讀 <code>~/.agents/skills/google-flow-cli/SKILL.md</code>。如果它只能聊天，無法執行你電腦的指令，請改用有本機操作權限的 Agent。</p></details>
+<details><summary>除了四個案例，它還能做甚麼？</summary>
+<p>你可以描述一張圖、用參考圖改圖、讓同一角色出現在不同場景、把圖片變成影片、做批量工作或把多個步驟串起來。它也能在本機剪片、截幀和混音。部分後製需要 FFmpeg 和 FFprobe。</p>
+<p id="more">請用 Google Flow CLI 列出適合我做活動海報的工具。每個工具用一句話說明需要的素材和輸出，只查本機資料。</p>
+<button type="button" class="copy" data-copy="more">複製提示詞</button></details>
+<details><summary>如何請 Agent 幫我登入？</summary><p>Mac 使用 Chrome，Windows 使用 Chrome 或 Edge，Linux 桌面使用 Chrome 或 Chromium。Agent 應先告訴你會打開哪個視窗。Google 拒絕登入時，請停下來處理提示，不要提供密碼給 Agent 或重設鑰匙圈。</p>
+<p id="login">請用 Google Flow CLI 檢查我的登入環境，告訴我會用哪個瀏覽器。等我準備好再開啟專用視窗，登入由我自己完成。</p><button type="button" class="copy" data-copy="login">複製登入提示</button></details>
+<details><summary>工作中斷，會重複扣點嗎？</summary><p>若畫面還未顯示成品，Google 仍可能已接受工作。請提供原工作資料夾，讓 Agent 先查狀態、圖庫和用量。遇到異常活動或結果不明，先停止提交，保留經遮蓋私人資訊的錯誤畫面。</p>
+<p id="recover">請先用 Google Flow CLI 查上次工作狀態，告訴我哪些已完成。先不要重送、重新生成或花費點數。</p><button type="button" class="copy" data-copy="recover">複製提示詞</button></details>
+<details><summary>如何更新、移除或重新閱讀教學？</summary><p>新版請使用新安裝包。同名 Skill 被修改時，安裝器會停止，請先備份自訂內容。移除前結束工作，只移走本工具的三個目錄，請保留帳戶和作品。</p>
+<p><code>~/.google-flow-cli/cli</code><br><code>~/.agents/skills/google-flow-cli</code><br><code>~/.claude/skills/google-flow-cli</code></p><p>~ 代表個人資料夾。若有自訂 CLAUDE_CONFIG_DIR，以該位置代替 ~/.claude。安裝後可隨時打開 <code>~/.google-flow-cli/cli/start.html</code> 重溫本教學。</p></details>
+
+</section>
+</main>
+<footer class="wrap"><p>Google Flow CLI　·　非官方獨立工具<br>封面與紙飛機為設計配圖。八款工具使用過往實測成果。實際功能及用量以你的 Flow 帳戶為準。</p><a href="#top">返回頁首 ↑</a></footer>
+<noscript>請啟用本機 JavaScript 以操作圖層、參數清單和流程圖。此教學不會連到 Flow。</noscript>
+<script>
+const cases={
+ product:['請用 Google Flow CLI 找一個適合紙飛機模型的 3 秒直式商品短片與封面案例。列出步驟和我需要準備的素材。',['製作一張直式紙飛機主圖','用主圖生成 3 秒影片','擷取尾幀作為封面底圖','加上可編輯的 SVG 標題'],'正式製作需要 Flow 專案、影片報價，以及本機截幀工具。可把紙飛機換成你的商品。'],
+ cover:['請用 Google Flow CLI 推薦一個太空貓貼紙拼貼封面的流程，我希望日後能修改標題。',['用 Sticker Maker 製作貼紙','在 Collage 排列成直式封面','在本機加上可編輯的 SVG 標題'],'準備主題、標題與紙張風格。正式製作需要 Flow 帳戶。'],
+ layers:['我已有一張電車海報。請用 Google Flow CLI 建議如何拆出透明圖層，沿用原圖，省去重新出圖。',['直接使用 Image Extract 拆層'],'製作時選擇圖庫內的原圖。如只有本機檔案，先確認是否同意上傳。分層結果視原圖而定。'],
+ chimes:['請用 Google Flow CLI 推薦一個離線雙音混音案例，解釋如何在第一步後暫停再繼續。',['在本機製作低音鈴聲','接續製作高音鈴聲','混成一個 WAV 音檔'],'實作需要 FFmpeg 和 FFprobe，全程可在本機進行，毋須登入 Google。']
+}
+const get=id=>document.getElementById(id)
+const tabs=document.querySelectorAll('[data-case]')
+function choose(which){
+ const [text,items,info]=cases[which]
+ for(const el of tabs)el.setAttribute('aria-pressed',String(el.dataset.case===which))
+ get('request').textContent=text+' 先只規劃，不要登入、上傳或執行。'
+ get('steps').replaceChildren(...items.map(s=>{const li=document.createElement('li');li.textContent=s;return li}))
+ get('needs').textContent=info
+}
+tabs.forEach(el=>el.onclick=()=>choose(el.dataset.case))
+choose('product')
+for(const btn of document.querySelectorAll('[data-copy]')){
+ const label=btn.textContent
+ btn.innerHTML='<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15H4Q2 15 2 13V4Q2 2 4 2H12Q14 2 14 4V5"/></svg><span aria-live="polite"></span>'
+ const msg=btn.lastElementChild
+ msg.textContent=label
+ let timeout
+ btn.onclick=async()=>{
+  const target=get(btn.dataset.copy)
+  let copied=false
+  try{await navigator.clipboard.writeText(target.textContent);copied=true}
+  catch{
+   const range=document.createRange()
+   range.selectNodeContents(target)
+   const selection=getSelection()
+   selection.removeAllRanges()
+   selection.addRange(range)
+   try{copied=document.execCommand('copy')}catch{}
+   if(copied)selection.removeAllRanges()
+  }
+  msg.textContent=copied?'已複製':'請手動複製選取文字'
+  btn.classList.add('done')
+  clearTimeout(timeout)
+  timeout=setTimeout(()=>{msg.textContent=label;btn.classList.remove('done')},2400)
+ }
+}
+// The diagrams only switch illustrations and explanatory text. No subprocess or network.
+const ways={"transition":{"label":"影片過場","tool":"Transition Machine","method":"--web-http","summary":"製作 8 秒過場時，Flow 網頁準備畫面。CLI 核對報價後，透過 HTTP 提交一次請求。",
+ rows:[
+  ["askVideo","你描述過場效果","「讓紙飛機飛出雲層」"],
+  ["cli","Agent 執行 CLI 指令","套用你同意的點數上限"],
+  ["login","CLI 確認帳戶已登入","使用專用的背景瀏覽器"],
+  ["prep","Flow 網頁準備首尾幀","CLI 核對影片次序和報價"],
+  ["movie","CLI 送出一次請求","Google Flow 生成過場"],
+  ["mp4","CLI 核對作品並下載","取得 8 秒過場 MP4"]]},
+ "credits":{"label":"查詢點數","tool":"查詢餘額","method":"credits --direct","summary":"CLI 先確認你的登入狀態，再透過 HTTP 向 Flow 查詢餘額。這一步不會生成作品。",
+ rows:[
+  ["askRead","你提出問題","「我還有多少點？」"],
+  ["cli","Agent 執行 CLI 指令","選擇查詢點數"],
+  ["login","CLI 確認帳戶已登入","使用專用的背景瀏覽器"],
+  ["inactive","CLI 關閉 Flow 分頁","保留已登入的連線"],
+  ["balance","CLI 直接查詢 Flow","Flow 回傳點數資料"],
+  ["answer","Agent 向你報告餘額","資料有歧義便先停下"]]},
+ "tracking":{"label":"畫面追蹤","tool":"Blob Tracking","method":"tools run","summary":"CLI 在背景操作 Flow 的網頁工具，錄下畫布上顯示的效果。這條路線會產生無聲 WebM。",
+ rows:[
+  ["askTrack","你指定追蹤對象","「跟着這隻紙鶴」"],
+  ["cli","Agent 執行 CLI 指令","設定追蹤框樣式"],
+  ["login","CLI 確認帳戶已登入","使用專用的背景瀏覽器"],
+  ["trackprep","CLI 操作網頁編輯器","載入原片和追蹤設定"],
+  ["track","Flow 工具繪出追蹤框","在瀏覽器畫布顯示效果"],
+  ["webm","CLI 錄下畫布","儲存為無聲 WebM"]]},
+ "local":{"label":"離線混音","tool":"雙音混音","method":"workflow run","summary":"CLI 使用電腦上的音訊工具完成這個案例。整個流程毋須登入 Flow，也不會上傳素材。",
+ rows:[
+  ["askMix","你描述聲音","「做一段雙音提示聲」"],
+  ["cli","Agent 選擇混音案例","先檢查本機音訊工具"],
+  ["low","CLI 在本機製作第一聲","較低的 440 Hz 鈴聲"],
+  ["high","CLI 接續製作第二聲","較高的 660 Hz 鈴聲"],
+  ["mix","CLI 交給 FFmpeg 混音","第二聲延後半秒開始"],
+  ["wav","CLI 儲存音檔","得到 2 秒的 WAV"]]}}
+const diagram=get('fl-map')
+if(diagram){
+ const controls=document.querySelectorAll('[data-way]')
+ const nodes=[...diagram.querySelectorAll('.fl-item')]
+ const small=matchMedia('(max-width:800px)')
+ const desktop=nodes.map(el=>el.getAttribute('transform'))
+ function layout(){
+  const slim=small.matches
+  diagram.setAttribute('viewBox',slim?'0 0 420 752':'0 0 1200 544')
+  diagram.setAttribute('height',slim?'752':'544')
+  diagram.setAttribute('width',slim?'420':'1200')
+  get('fl-lines').setAttribute('display',slim?'none':'inline')
+  get('fl-mobile').setAttribute('display',slim?'inline':'none')
+  nodes.forEach((el,i)=>{
+   el.setAttribute('transform',slim?'translate(12 '+(18+i*122)+')':desktop[i])
+   el.setAttribute('text-anchor',slim?'start':'middle')
+   el.querySelector('use').setAttribute('transform',slim?'scale(.74)':'translate(-111 0) scale(1.17)')
+   const [a,b]=el.querySelectorAll('text')
+   for(const t of [a,b])t.setAttribute('x',slim?'154':'0')
+   a.setAttribute('y',slim?'36':'174')
+   b.setAttribute('y',slim?'68':'213')
+   a.setAttribute('font-size',slim?'18':'25')
+   b.setAttribute('font-size',slim?'17':'22')
+  })
+ }
+ function showWay(id){
+  const way=ways[id]
+  for(const btn of controls)btn.setAttribute('aria-pressed',String(btn.dataset.way===id))
+  get('way-name').textContent=way.tool
+  get('way-command').textContent=way.method
+  get('way-summary').textContent=way.summary
+  get('fl-title').textContent=way.label
+  get('fl-info').textContent=way.rows.map(row=>row.slice(1).join('，')).join('。')
+  way.rows.forEach(([icon,headline,detail],i)=>{
+   const node=nodes[i]
+   node.querySelector('use').setAttribute('href','#fl-'+icon)
+   node.querySelector('tspan:last-child').textContent=headline
+   node.querySelector('text:last-child').textContent=detail
+  })
+ }
+ controls.forEach(btn=>btn.onclick=()=>showWay(btn.dataset.way))
+ small.addEventListener('change',layout)
+ layout()
+ showWay('transition')
+}
+
+const catalogue=[{"name":"3D Face Swap","params":[["portrait","media",null,"人像","必填"],["opacity","fraction",null,"不透明度","有預設"],["direction","text",["Face on Asset","Asset on Face"],"換臉方向","有預設"],["softness","fraction",null,"柔邊","選填"],["blend","text",["source-over","multiply","screen","overlay","darken","lighten","color-dodge","color-burn","hard-light","soft-light","difference","exclusion","hue","saturation","color","luminosity"],"混合模式","選填"]],"zh":"立體換臉","desc":"用已獲授權的人像與角色合成，指定混合方式及邊緣柔和度。","one":[],"prompt":"把我的自拍融入這張太空船長肖像，柔化臉部邊緣。","short":"把授權人像與角色合成"},{"name":"3D Model Visualizer","params":[["model","file",null,"模型檔案","必填"],["prompt","text",null,"提示詞","有預設"],["orbit","stroke",null,"環繞視角","有預設"],["backdrop","file",null,"背景素材","選填"]],"zh":"3D 模型展示","desc":"匯入自己的 GLB 模型，轉動視角，再指定背景和燈光。","one":[],"prompt":"把我的 GLB 球鞋模型轉向側面，用柔和逆光拍一張廣告照。","short":"調整模型視角並生成產品照"},{"name":"Blob Tracking","params":[["video","media",null,"來源影片","擇一"],["threshold","fraction",null,"偵測門檻","有預設"],["geometry","text",["Path","Mesh"],"追蹤幾何形狀","有預設"],["prefix","text",null,"標籤前綴","選填"],["engine","text",["Motion","Static threshold"],"處理引擎","選填"],["cornerRadius","fraction",null,"圓角大小","選填"],["lineWidth","fraction",null,"線寬","選填"],["labelSize","fraction",null,"標籤大小","選填"],["recordSeconds","seconds",null,"錄製秒數","有預設"],["processingRate","fraction",null,"處理速率","選填"],["webcam","flag",[true],"攝影機來源","擇一"],["ink","color",null,"主要顏色","選填"],["labelInk","color",null,"標籤顏色","選填"],["font","text",["Monospace","Space Mono","JetBrains Mono","IBM Plex Mono","Fira Code","Inter","Outfit","Sans Serif","Serif"],"字型","選填"],["horizontal","text",["Left","Center","Right"],"水平對齊","選填"],["vertical","text",["Top","Bottom"],"垂直對齊","選填"]],"zh":"畫面追蹤","desc":"在片段中追蹤移動區域，調整線條和標籤，錄成無聲 WebM。","one":["video","webcam"],"prompt":"替滑板影片中的移動區域加上藍色追蹤線和編號。","short":"追蹤影片中的移動區域"},{"name":"Blueprint Editor","params":[["room","text",["Study","Living Room"],"房間","有預設"],["firstObject","text",["Work Desk","Coffee Table","Dining Table","Round Table","Media Console","Sofa","Sectional Sofa","Lounge Chair","Office Chair","Chair","Stool","Ottoman / Pouf","Platform Bed","Nightstand","Bookshelf","Wardrobe","Laptop","Monitor / Display","Book Stack","Ceramic Vase","Mug & Tray","Table Lamp","Floor Lamp","Large Plant","Tabletop Plant","Storage Basket","Throw Cushion","Sculpture Objet","Wall Mirror","Framed Wall Art","Scale Figure","Area Rug Zone"],"第一件物件","有預設"],["secondObject","text",["Work Desk","Coffee Table","Dining Table","Round Table","Media Console","Sofa","Sectional Sofa","Lounge Chair","Office Chair","Chair","Stool","Ottoman / Pouf","Platform Bed","Nightstand","Bookshelf","Wardrobe","Laptop","Monitor / Display","Book Stack","Ceramic Vase","Mug & Tray","Table Lamp","Floor Lamp","Large Plant","Tabletop Plant","Storage Basket","Throw Cushion","Sculpture Objet","Wall Mirror","Framed Wall Art","Scale Figure","Area Rug Zone"],"第二件物件","有預設"],["firstMove","stroke",null,"移動第一件物件","有預設"],["secondMove","stroke",null,"移動第二件物件","有預設"],["perspective","text",["Photo","Opposite","Left Corner","Right Corner","Eye-Level","3D Overview"],"觀看角度","選填"],["gallery","flag",null,"匯出圖庫圖片","選填"],["notes","text",null,"光線與風格指示","選填"],["render","flag",null,"生成成品","選填"]],"zh":"平面圖編輯","desc":"在平面圖移動家具，再從另一個角度查看房間。","one":[],"prompt":"把書房的桌子移到窗邊，從左邊牆角看看新佈局。","short":"移動家具，預覽室內佈置"},{"name":"Character X-Ray","params":[["portrait","media",null,"人像","擇一"],["prompt","text",null,"提示詞","擇一"]],"zh":"角色剖析","desc":"從人物照片或文字設定開始，整理角色造型與性格。","one":["portrait","prompt"],"prompt":"設計一位只在雨夜送信的郵差，寫出他的穿着和祕密。","short":"設計角色造型與性格"},{"name":"Collage","params":[["sticker","file",null,"第一張貼紙","必填"],["aspect","text",["1:1","9:16","16:9","4:5","3:1"],"畫面比例","有預設"],["paper","text",["Colored Paper","Pegboard","Transparent","Ruled Paper","Graph Paper","Dot Grid"],"紙張樣式","有預設"],["move","stroke",null,"移動路徑","有預設"],["paperInk","color",null,"紙張顏色","選填"],["secondSticker","file",null,"第二張貼紙","選填"],["secondMove","stroke",null,"移動第二張貼紙","選填"],["stamp","text",["Mustard Washi","Masking Tape","Mint Grid Washi","Duct Tape","Clear Tape","Striped Washi","Postmark","Fragile","Par Avion","First Class","Heart","Botanical"],"裝飾貼紙","選填"],["stampMove","stroke",null,"移動裝飾貼紙","選填"],["flipH","flag",[true],"水平翻轉","選填"],["flipV","flag",[true],"垂直翻轉","選填"],["opacity","fraction",null,"不透明度","選填"]],"zh":"拼貼","desc":"把貼紙放到紙面上，調整位置、方向和透明度。","one":[],"prompt":"把紅傘和電車貼在米色明信片上，右上角加航空郵戳。","short":"排列貼紙、紙張和郵戳"},{"name":"Converge","params":[["photo","file",null,"來源照片","必填"],["prompt","text",null,"提示詞","有預設"],["engine","text",["Nano Banana Pro","Nano Banana 2","Nano Banana Pro (Legacy)"],"處理引擎","選填"]],"zh":"草圖演繹","desc":"給一張草圖和創作方向，沿用線條構圖發展不同版本。","one":[],"prompt":"沿用這張摺椅草圖的輪廓，試做四款透明玻璃椅。","short":"從手繪草圖發展不同版本"},{"name":"Datamosh","params":[["video","media",null,"來源影片","必填"],["effect","text",["Liquid","Bloom","Stutter","Reverse","Pulse","Transition"],"特效","有預設"],["audio","text",["None","Keep","Glitch"],"音訊","選填"],["intensity","fraction",null,"效果強度","選填"]],"zh":"影片錯格","desc":"讓動態畫面產生錯格或拖影，控制效果強度和音訊。","one":[],"prompt":"讓單車尾燈融成流動的紅色光帶，保留原聲。","short":"製作錯格與像素拖影"},{"name":"DepthWarp 4D","params":[["video","media",null,"來源影片","擇一"],["density","fraction",null,"密度","有預設"],["orbit","stroke",null,"環繞視角","有預設"],["recordSeconds","seconds",null,"錄製秒數","有預設"],["brightness","fraction",null,"亮度","選填"],["saturation","fraction",null,"飽和度","選填"],["voxelDensity","fraction",null,"體素密度","選填"],["depth","fraction",null,"深度","選填"],["temporalRate","fraction",null,"時間變化率","選填"],["current","flag",[true],"沿用目前內容","擇一"],["zoom","fraction",null,"鏡頭遠近","選填"]],"zh":"影片景深","desc":"把片段轉成有前後距離的畫面，改變鏡頭角度和移動速度。","one":["video","current"],"prompt":"把水母影片變成立體場景，讓鏡頭從側邊慢慢靠近。","short":"重建影片景深並移動視角"},{"name":"Form Fill","params":[["render","flag",null,"生成成品","選填"],["text","text",null,"文字內容","有預設"],["ink","color",null,"主要顏色","有預設"],["paper","color",null,"底色","有預設"],["shape","text",["Circle","Pill","Rectangle","Square","Triangle"],"形狀","有預設"],["layout","text",["Stacked","Single Line"],"排版","有預設"],["aspect","text",["1:1","3:4","4:3","16:9","9:16"],"畫面比例","有預設"],["width","fraction",null,"寬度","選填"],["height","fraction",null,"高度","選填"],["material","text",["Vinyl","Clay","Jelly","Chrome","Foam"],"材質","選填"]],"zh":"字形填充","desc":"用文字填滿指定形狀，設定材質、色彩和排版。","one":[],"prompt":"用「27」填滿圓形，做成一枚亮面金屬徽章。","short":"把文字填進指定形狀"},{"name":"Frame Deconstructor","params":[["video","media",null,"來源影片","必填"],["motion","text",["NONE","WIGGLE","SHAKE","EARTHQUAKE","PULSE"],"動態效果","有預設"],["view","text",["Isometric","Front","Side"],"顯示方式","有預設"],["recordSeconds","seconds",null,"錄製秒數","有預設"],["speed","fraction",null,"速度","選填"],["depth","fraction",null,"深度","選填"],["shear","fraction",null,"傾斜程度","選填"],["scale","fraction",null,"縮放","選填"],["density","fraction",null,"密度","選填"],["shadow","fraction",null,"陰影","選填"],["background","color",null,"背景顏色","選填"],["direction","text",["Forward","Reverse","Ping Pong"],"方向","選填"]],"zh":"逐格拆解","desc":"把影片逐格疊成空間結構，調整排列密度與觀看方向。","one":[],"prompt":"把跳水片段的每一格疊起來，從側面看完整的入水弧線。","short":"把影片逐格疊成立體結構"},{"name":"Grid Architect","params":[["prompt","text",null,"提示詞","必填"],["engine","text",["Nano Banana 2","Nano Banana Pro"],"處理引擎","選填"],["aspect","text",["1:1","16:9","9:16","4:3","3:4"],"畫面比例","選填"],["aesthetic","text",["Style from References","Ultra Realistic","Cinematic Movie","Film Noir","Anime / Manga"],"美術風格","選填"],["shot1","text",["Extreme Close Up","Close Up","Medium Close Up","Medium Shot","Full Shot","Wide Shot","Extreme Wide Shot","Low Angle","High Angle","Point of View","Over the Shoulder"],"第一格景別","選填"],["angle1","text",["Eye Level","Cinematic Low","Dramatic High","Bird's Eye","Worm's Eye","Side Profile","Frontal"],"鏡頭一角度","選填"],["frame2","text",null,"第二格描述","選填"],["shot2","text",["Extreme Close Up","Close Up","Medium Close Up","Medium Shot","Full Shot","Wide Shot","Extreme Wide Shot","Low Angle","High Angle","Point of View","Over the Shoulder"],"第二格景別","選填"],["angle2","text",["Eye Level","Cinematic Low","Dramatic High","Bird's Eye","Worm's Eye","Side Profile","Frontal"],"鏡頭二角度","選填"],["frame3","text",null,"第三格描述","選填"],["shot3","text",["Extreme Close Up","Close Up","Medium Close Up","Medium Shot","Full Shot","Wide Shot","Extreme Wide Shot","Low Angle","High Angle","Point of View","Over the Shoulder"],"第三格景別","選填"],["angle3","text",["Eye Level","Cinematic Low","Dramatic High","Bird's Eye","Worm's Eye","Side Profile","Frontal"],"鏡頭三角度","選填"],["frame4","text",null,"第四格描述","選填"],["shot4","text",["Extreme Close Up","Close Up","Medium Close Up","Medium Shot","Full Shot","Wide Shot","Extreme Wide Shot","Low Angle","High Angle","Point of View","Over the Shoulder"],"第四格景別","選填"],["angle4","text",["Eye Level","Cinematic Low","Dramatic High","Bird's Eye","Worm's Eye","Side Profile","Frontal"],"鏡頭四角度","選填"]],"zh":"分鏡構圖","desc":"逐一指定四個鏡頭的畫面描述、景別及機位角度。","one":[],"prompt":"用四格拍一場追車戲，依次給我遠景、低角度、特寫和俯拍。","short":"逐格指定景別和機位"},{"name":"Image Brush","params":[["clear","flag",null,"清除原有筆劃","選填"],["brush","text",["Ribbon","Scatter","Pile","Stamp"],"筆刷","有預設"],["size","fraction",null,"大小","有預設"],["spacing","fraction",null,"間距","有預設"],["scatter","fraction",null,"散布範圍","有預設"],["detailSize","fraction",null,"細節筆刷大小","有預設"],["stroke","stroke",null,"筆劃路徑","有預設"],["detail","stroke",null,"細節筆劃","有預設"],["paper","text",["Paper","Dark","White","Transparent"],"紙張樣式","有預設"],["aspect","text",["1:1","4:5","3:4","2:3","3:2","16:9"],"畫面比例","有預設"],["stamp","media",null,"筆刷素材","選填"]],"zh":"圖像筆刷","desc":"將物件當成筆刷，控制落筆路線、間距及散布範圍。","one":[],"prompt":"把這片花瓣當筆刷，沿螺旋畫出一座花朵銀河。","short":"用圖片當筆刷沿路徑作畫"},{"name":"Image Editor","params":[["image","media",null,"來源圖片","必填"],["title","text",null,"標題","有預設"],["titleWidth","fraction",null,"標題寬度","選填"],["color","color",null,"標題顏色","選填"],["align","text",["Left","Center","Right"],"文字對齊","選填"],["lineHeight","fraction",null,"行高","選填"],["tracking","fraction",null,"標題字距","選填"],["opacity","fraction",null,"不透明度","選填"],["stage","flag",null,"匯出畫布","選填"],["imageOpacity","fraction",null,"圖片不透明度","選填"],["brightness","fraction",null,"亮度","選填"],["contrast","fraction",null,"對比度","選填"],["saturation","fraction",null,"飽和度","選填"],["blur","fraction",null,"模糊程度","選填"],["flipH","flag",null,"水平翻轉","選填"],["flipV","flag",null,"垂直翻轉","選填"],["preset","text",["1:1 Square","16:9 Cinematic","9:16 Portrait","4:3 Standard","3:2 Photo","Default"],"預設效果","選填"],["engine","text",["Nano Banana 2","Nano Banana Pro"],"處理引擎","選填"],["removal","text",["MODNet (People, Fast)","BEN2 (General, Quality)"],"移除方式","選填"],["crop","rectangle",null,"裁切範圍","選填"],["selection","stroke",null,"選取筆劃","選填"],["repaint","text",null,"選區重繪指示","選填"],["refine","text",null,"全圖修改指示","選填"],["expand","text",null,"向外擴圖","選填"],["cutout","flag",null,"移除背景","選填"],["imageCenter","point",null,"圖片中心位置","選填"],["typeCenter","point",null,"文字中心位置","選填"],["font","text",["Google Sans","Inter","Bebas Neue","Montserrat","Playfair Display","Cinzel","Anton","Syne","Staatliches","Fraunces","Space Grotesk"],"字型","選填"],["weight","text",["lighter","normal","bold","bolder","100","200","300","400","500","600","700","800","900"],"字重","選填"],["hideTitle","flag",null,"隱藏標題","選填"],["isolate","flag",null,"單獨顯示","選填"],["paperInk","color",null,"紙張顏色","選填"]],"zh":"圖片編輯","desc":"裁切或局部重繪一張圖，並把標題放在指定位置。","one":[],"prompt":"把電車照裁成直式封面，在左上角加上「末班車」。","short":"裁切、局部重繪和排字"},{"name":"Image Extract","params":[["image","media",null,"來源圖片","必填"],["layers","text",["all","foreground","background"],"匯出範圍","有預設"],["view","text",["Explode","2D View"],"圖層視圖","選填"],["depth","fraction",null,"圖層間距","選填"],["paper","color",null,"預覽底色","選填"]],"zh":"圖層拆解","desc":"從海報提取透明前景、補畫背景，或把所有圖層分開匯出。","one":[],"prompt":"把電車海報拆成透明前景和海港背景，分開存成 PNG。","short":"把平面圖片拆成獨立圖層"},{"name":"Mask Magic","params":[["image","media",null,"來源圖片","擇一"],["prompt","text",null,"提示詞","有預設"],["brush","fraction",null,"筆刷大小","有預設"],["selection","stroke",null,"選取筆劃","有預設"],["engine","text",["NANO BANANA 2","NANO BANANA PRO"],"處理引擎","選填"],["current","flag",[true],"沿用目前內容","擇一"],["smart","point",null,"點選物件","選填"]],"zh":"局部改圖","desc":"點選物件或塗出範圍，向模型指定要修改的部分。","one":["image","current"],"prompt":"把紅傘下的電車換成一條紅金紙龍，保留時鐘和海港。","short":"圈選畫面中的局部來改圖"},{"name":"Mockup","params":[["image","media",null,"來源圖片","必填"],["object","text",["laptop","phone","tv","shirt","hat","bag","pin","book","poster","window","billboard","mural"],"樣機物件","有預設"],["mode","text",["Fast","Pro"],"操作模式","選填"],["custom","text",null,"自訂物件","選填"]],"zh":"商品樣機","desc":"把平面設計套到手機、電腦或自訂物件上。","one":[],"prompt":"把這張插畫放到手機螢幕上，看看當桌布的效果。","short":"預覽設計套在產品上的效果"},{"name":"Parallax Poster","params":[["backdrop","media",null,"背景素材","必填"],["foreground","media",null,"前景素材","必填"],["starter","text",["Philosophy Club","Parallax Poster","Game Night","Housewarming","Heartbeats"],"起始範本","有預設"],["isolate","flag",null,"隱藏範本圖層","選填"],["spacing","fraction",null,"前後景間距","選填"],["orbit","fraction",null,"環繞視角","選填"],["motion","text",["Fade","Rise","Drop","Grow","Pop-up","From back","Spin"],"動態效果","選填"],["resolution","text",["720 × 960","1080 × 1440","1440 × 1920"],"輸出解像度","有預設"],["fps","text",["24 fps","30 fps","60 fps"],"每秒幀數","有預設"],["length","text",["Once · 6 s","×2 · 12 s","×3 · 18 s"],"影片長度","有預設"],["scenery","media",null,"景物圖層","選填"],["subject","media",null,"主體素材","選填"],["accent","media",null,"點綴圖層","選填"],["card","flag",null,"浮動卡片","選填"]],"zh":"視差海報","desc":"將前景、主體與背景逐層匯入，利用深度差異製作動態海報。","one":[],"prompt":"讓前景的電車掠過遠處的海港，做成 6 秒動態海報。","short":"用多層圖片製作視差動畫"},{"name":"pixelBento","params":[["image","media",null,"來源圖片","必填"],["palette","text",null,"配色","有預設"],["strength","fraction",null,"強度","有預設"],["shadow","color",null,"暗部顏色","選填"],["highlight","color",null,"亮部顏色","選填"]],"zh":"雙色印刷","desc":"指定亮部與暗部的顏色，讓照片呈現雙色印刷效果。","one":[],"prompt":"把夜市照片改成雙色海報，暗部用靛藍，亮部用橘紅。","short":"把照片轉成雙色印刷風格"},{"name":"Pose Text","params":[["video","media",null,"來源影片","擇一"],["text","text",null,"文字內容","有預設"],["joint","text",["Nose","L Shoulder","R Shoulder","L Hand","R Hand","Torso","L Foot","R Foot"],"追蹤關節","有預設"],["style","text",["Futuristic","Pill"],"風格","有預設"],["ink","text",["#ffffff","#ff6b6b","#ffd93d","#4d96ff","#6bcb77"],"主要顏色","有預設"],["line","text",["On","Off"],"線條","有預設"],["dot","text",["On","Off"],"圓點","有預設"],["recordSeconds","seconds",null,"錄製秒數","有預設"],["current","flag",[true],"沿用目前內容","擇一"],["fontSize","pixels",null,"字體像素大小","選填"],["offsetX","offset",null,"水平位移","選填"],["offsetY","offset",null,"垂直位移","選填"]],"zh":"動作跟字","desc":"把文字繫在影片中人物的肩膊或其他關節，隨動作移動。","one":["video","current"],"prompt":"讓「看這裏」跟着舞者的右手移動，加一條指示線。","short":"讓標籤跟隨人物的關節移動"},{"name":"Poster Designer","params":[["text","text",null,"文字內容","有預設"],["ink","color",null,"主要顏色","有預設"],["image","media",null,"來源圖片","必填"],["typeCenter","point",null,"文字中心位置","選填"],["anchor","text",["north_west","north","north_east","west","center_focus_strong","east","south_west","south","south_east"],"錨點","有預設"],["align","text",["format_align_left","format_align_center","format_align_right"],"文字對齊","有預設"],["size","fraction",null,"文字大小","選填"],["tracking","fraction",null,"字距","選填"],["lineHeight","fraction",null,"行高","選填"],["rotation","fraction",null,"旋轉角度","選填"],["opacity","fraction",null,"不透明度","選填"],["font","text",["Ballet","Bitcount Grid","Rubik Pixels","Michroma","Danfo","Black Ops","Faculty","Stack Sans","Work Sans","Baskervville","Astloch"],"字型","選填"],["weight","text",["ExtraLight","Light","Regular","Medium","SemiBold","Bold"],"字重","選填"],["blend","text",["Normal","Multiply","Screen","Overlay","Darken","Lighten","Color Dodge","Color Burn","Hard Light","Soft Light","Difference","Exclusion","Hue","Saturation","Color","Luminosity"],"混合模式","選填"],["animation","text",["None","Blur","Explode","Fade","Appear","Stack","Wave","Wiggle","Shuffle"],"動畫效果","選填"],["unit","text",["Character","Word","Line"],"動畫單位","選填"],["timing","text",["Linear","Smooth"],"動畫節奏","選填"],["startAt","fraction",null,"開始時間","選填"],["duration","fraction",null,"持續時間","選填"],["movie","flag",null,"匯出影片","選填"]],"zh":"海報設計","desc":"在圖片上排字，指定字距、旋轉角度和文字進場方式。","one":[],"prompt":"把「日落以後」排在海面上，讓四個字像浪一樣逐個浮起。","short":"控制海報排字和文字動畫"},{"name":"Prompt Tree","params":[["prompt","text",null,"提示詞","必填"],["aspect","text",["1:1","16:9","9:16"],"畫面比例","有預設"],["detail","text",null,"補充描述","選填"],["branches","branches",null,"分支內容","選填"]],"zh":"提示詞分支","desc":"從一個主題分出幾個版本，為每條分支逐步加入細節。","one":[],"prompt":"從同一座燈塔出發，分別探索冰川、沙漠和雲海版本。","short":"把同一構思分成多條創作路線"},{"name":"Ribbit","params":[["audio","file",null,"音訊","必填"],["top","fraction",null,"上方區域","選填"],["right","fraction",null,"右方區域","選填"],["bottom","fraction",null,"下方區域","選填"],["left","fraction",null,"左方區域","選填"],["block","fraction",null,"色塊大小","選填"],["glitch","fraction",null,"故障效果","選填"],["segments","fraction",null,"分段","選填"],["speed","fraction",null,"速度","選填"],["video","media",null,"來源影片","選填"],["recordSeconds","seconds",null,"錄製秒數","選填"]],"zh":"節拍視效","desc":"匯入音訊，在畫面各區調整節拍與故障效果。","one":[],"prompt":"用我的鼓聲帶動街景影片，讓畫面隨拍子跳出色塊。","short":"讓影片特效配合音樂節奏"},{"name":"Scene Explorer","params":[["prompt","text",null,"提示詞","有預設"],["shot","text",["simple","wide shot","close up","high angle","low angle","daytime","nighttime"],"鏡頭景別","有預設"]],"zh":"場景探索","desc":"描述場景，指定鏡頭構圖，再生成對應畫面。","one":[],"prompt":"用廣角遠景拍一座建在巨型睡蓮上的清晨街市。","short":"依場景描述和景別生成畫面"},{"name":"Scout360","params":[["panorama","media",null,"全景圖","擇一"],["pan","stroke",null,"平移視角","有預設"],["prompt","text",null,"提示詞","擇一"],["reference","media",null,"參考素材","選填"]],"zh":"全景取景","desc":"轉動全景圖選取視角，也可用文字和參考素材建立場景。","one":["panorama","prompt"],"prompt":"轉動這張天台全景圖，選出正對維港的一幕。","short":"從全景圖選擇觀看方向"},{"name":"Shader Effects","params":[["image","media",null,"來源圖片","必填"],["effect","text",["Split","Zoom","Mosaic","Oil","Halftone","ASCII","Dither","VHS"],"特效","有預設"],["level","fraction",null,"濾鏡強度","選填"],["bloom","fraction",null,"光暈","選填"],["exposure","fraction",null,"曝光","選填"],["contrast","fraction",null,"對比度","選填"],["saturation","fraction",null,"飽和度","選填"],["shadows","fraction",null,"暗部","選填"],["highlights","fraction",null,"高光","選填"],["temperature","fraction",null,"色溫","選填"],["tint","fraction",null,"色調","選填"],["vignette","fraction",null,"暗角","選填"],["replace","flag",null,"替換現有素材","選填"]],"zh":"影像調色","desc":"調整照片的色溫、光暈和暗角，再控制濾鏡強度。","one":[],"prompt":"把渡輪照片變成復古漫畫網點，加一點暖黃光暈。","short":"調色並加入影像特效"},{"name":"Shot Explorer","params":[["image","media",null,"來源圖片","必填"],["view","text",["overhead","side","back","left","right","up","down","zoom in","zoom out","extreme detail","surprise me"],"鏡頭角度","有預設"],["mode","text",["Fast","Pro"],"操作模式","選填"]],"zh":"鏡位變換","desc":"以同一張照片為起點，換成俯視、側面等取景角度。","one":[],"prompt":"把這桌早點改成正上方俯拍，像一本早餐圖鑑。","short":"用另一個角度重現照片"},{"name":"Simple Sketch","params":[["prompt","text",null,"提示詞","有預設"],["outline","stroke",null,"輪廓筆劃","有預設"],["accent","stroke",null,"副筆筆劃","有預設"],["tip","text",["3","8","48"],"筆尖","選填"],["mode","text",["FAST","PRO"],"操作模式","選填"],["instructions","text",null,"繪圖指示","選填"],["outlineInk","color",["#FFFFFF","#FF3B30","#FF9500","#FFCC00","#4CD964","#5AC8FA","#007AFF","#5856D6","#000000"],"輪廓顏色","選填"],["accentInk","color",["#FFFFFF","#FF3B30","#FF9500","#FFCC00","#4CD964","#5AC8FA","#007AFF","#5856D6","#000000"],"副筆顏色","選填"],["shapeInk","color",["#FFFFFF","#FF3B30","#FF9500","#FFCC00","#4CD964","#5AC8FA","#007AFF","#5856D6","#000000"],"形狀顏色","選填"],["rectangle","rectangle",null,"矩形範圍","選填"],["circle","rectangle",null,"圓形範圍","選填"],["caption","text",null,"畫布文字","選填"],["captionPoint","point",null,"文字位置","選填"],["background","media",null,"背景圖片","選填"]],"zh":"手繪草圖","desc":"用筆劃、矩形、圓形和文字標出構圖，再交給模型處理。","one":[],"prompt":"用一個圓和兩條斜線構圖，畫出山谷裏升起的紅日。","short":"用線條和色塊指定構圖"},{"name":"Sticker Maker","params":[["prompt","text",null,"提示詞","有預設"],["style","text",["No style","Die-cut vinyl","Risograph","Woven patch","Polymer clay","Emblem"],"風格","有預設"],["material","text",["Flat","Glossy","Matte","Puffy 3D","Holographic","Gold foil","Chrome foil","Glitter"],"材質","選填"],["photo","media",null,"來源照片","選填"],["selection","stroke",null,"選取筆劃","選填"],["cutoutOnly","flag",null,"只剪出選取物件","選填"],["change","text",null,"修改說明","選填"],["border","text",["On","Off"],"邊框開關","選填"],["view","text",["2D flat","3D tilt"],"顯示方式","選填"],["peel","fraction",null,"揭起程度","選填"],["borderWidth","fraction",null,"邊框寬度","選填"],["smoothing","fraction",null,"平滑程度","選填"],["edge","color",null,"邊框顏色","選填"],["format","text",["Image","Sheet","GIF","Video"],"匯出格式","選填"],["paperSize","text",["US Letter","A4"],"紙張尺寸","選填"],["copies","count",null,"印刷份數","選填"],["edgeMM","count",null,"長邊（毫米）","選填"]],"zh":"貼紙製作","desc":"從照片選取主體，指定材質、邊線，匯出單張圖或排版印刷。","one":[],"prompt":"把我家橘貓變成白邊太空人貼紙，一張 A4 紙排 6 張。","short":"剪出主體，設計或排印貼紙"},{"name":"Story Sketch","params":[["style","text",null,"風格","有預設"],["opening","text",null,"開場","有預設"],["middle","text",null,"中段","有預設"],["ending","text",null,"結尾","有預設"],["shots","lines",null,"鏡頭清單","選填"]],"zh":"故事草圖","desc":"用共同的美術方向，把一至二十個鏡頭畫成故事草圖。","one":[],"prompt":"用三幅蠟筆畫講一封信掉進海裏、遇見鯨魚、漂回家的故事。","short":"以統一畫風繪製故事草圖"},{"name":"Storyboard Studio","params":[["prompt","text",null,"劇本原文","擇一"],["style","text",["3D-Animation","Charcoal","Claymation","Concept-Sketch","Realistic"],"風格","選填"],["boardWait","seconds",null,"分鏡等候時間","有預設"],["current","flag",[true],"沿用目前內容","擇一"],["autofill","flag",null,"自動繪製概念圖","選填"],["concepts","flag",null,"匯出概念圖","選填"],["brief","text",null,"劇本大綱","擇一"],["renderScenes","flag",null,"繪製空白場景","選填"],["scene","count",null,"指定場次","選填"],["framesPerScene","shotCount",null,"每場鏡頭數","選填"],["shots","flag",null,"匯出分鏡","有預設"]],"zh":"分鏡工作室","desc":"輸入劇本和畫風，整理場景、概念圖與分鏡。","one":["prompt","current","brief"],"prompt":"把我的短劇本做成黏土動畫分鏡，每場先畫兩個鏡頭。","short":"把劇本整理成可編輯的分鏡"},{"name":"Stringout Creator","params":[["video","media",null,"來源影片","擇一"],["title","text",null,"標題","有預設"],["scale","text",["Fit","Fill"],"縮放","選填"],["duration","fraction",null,"持續時間","選填"],["titleSeconds","fraction",null,"標題秒數","選填"],["titleScale","fraction",null,"標題縮放","選填"],["ink","color",null,"主要顏色","選填"],["nextClip","media",null,"下一段影片","選填"],["current","flag",[true],"沿用目前內容","擇一"],["stage","flag",null,"錄製時間軸","有預設"],["aspect","text",["9:16","16:9","1:1"],"畫面比例","選填"],["font","text",["Google Sans","Inter","Roboto","Poppins","Montserrat","Playfair Display","Space Grotesk","DM Sans","Outfit","Bebas Neue"],"字型","選填"],["weight","text",["Regular","Medium","SemiBold","Bold"],"字重","選填"],["position","text",["top-left","top","top-right","left","center","right","bottom-left","bottom","bottom-right"],"標題位置","選填"],["fullLength","flag",[true],"影片全長","選填"]],"zh":"影片串接","desc":"串接影片和標題卡，安排片長、畫幅和字體。","one":["video","current"],"prompt":"把日出和夜景兩段影片接起來，中間插入「十二小時後」。","short":"串接片段與標題卡"},{"name":"Style Writer","params":[["image","media",null,"來源圖片","必填"],["notes","text",null,"補充說明","選填"]],"zh":"風格分析","desc":"提供參考圖片與備註，整理成視覺風格說明。","one":[],"prompt":"分析這張舊戲院照片的光線和色彩，寫成下一幕的美術指引。","short":"從參考圖整理美術風格"},{"name":"SVG Editor","params":[["prompt","text",null,"提示詞","有預設"],["image","media",null,"來源圖片","選填"],["headline","text",null,"標題文字","選填"],["ink","color",null,"主要顏色","選填"],["size","pixels",null,"文字大小","選填"],["align","text",["Left","Center","Right"],"文字對齊","選填"],["rotation","fraction",null,"旋轉角度","選填"],["opacity","fraction",null,"不透明度","選填"],["scale","fraction",null,"縮放","選填"],["current","flag",[true],"沿用目前內容","選填"]],"zh":"向量編輯","desc":"以文字或圖片建立可編輯的 SVG，調整標題及圖層。","one":[],"prompt":"做一枚紅傘電車徽章，讓我日後能把「27」改成其他車號。","short":"製作可分層編輯的 SVG"},{"name":"Transition Machine","params":[["video","media",null,"來源影片","必填"],["video2","media",null,"第二段影片","必填"],["prompt","text",null,"提示詞","有預設"],["duration","text",["4","6","8"],"持續時間","有預設"],["render","flag",null,"製作過場","選填"],["replace","flag",null,"清除原有片段","選填"]],"zh":"影片過場","desc":"讓前一段的尾格接上下一段的首格，設定過場指示和片長。","one":[],"prompt":"用 8 秒把雲層自然接到下一段的紅色紙飛機。","short":"生成兩段影片之間的過場"},{"name":"Type Overlays","params":[["video","media",null,"來源影片","必填"],["text","text",null,"文字內容","有預設"],["ink","color",null,"主要顏色","有預設"],["anchor","text",["north_west","north","north_east","west","center_focus_strong","east","south_west","south","south_east"],"錨點","有預設"],["align","text",["format_align_left","format_align_center","format_align_right"],"文字對齊","有預設"],["size","fraction",null,"文字大小","選填"],["lineHeight","fraction",null,"行高","選填"],["tracking","fraction",null,"字距","選填"],["mediaOpacity","fraction",null,"素材不透明度","選填"],["font","text",["Instrument Sans","Google Sans","Stack Sans","Instrument Serif","Baskervville","Space Mono","Michroma","Sofia Sans","Faculty Glyphic","Tasa Orbiter","Ballet","Danfo","Pirata One","Astloch","Bitcount Grid"],"字型","選填"],["stage","flag",null,"匯出畫布","選填"],["animation","text",["None","Blur","Slide Up","Fade","Appear","Stack","Wave","Wiggle","Shuffle"],"動畫效果","選填"],["unit","text",["Char","Word","Line"],"動畫單位","選填"],["timing","text",["Linear","Smooth"],"動畫節奏","選填"],["entrance","fraction",null,"進場時間","選填"],["exit","fraction",null,"離場時間","選填"]],"zh":"動態字幕","desc":"控制影片上文字的位置、字型及逐字進出節奏。","one":[],"prompt":"在片頭加上「下一站，月球」，讓文字逐字向上滑入。","short":"為影片加入有節奏的動態文字"},{"name":"Video Granulator","params":[["video","media",null,"來源影片","必填"],["recordSeconds","seconds",null,"錄製秒數","有預設"],["gain","fraction",null,"增益","選填"],["playSpeed","dial",null,"播放速度","選填"],["grainSpeed","dial",null,"顆粒速度","選填"],["grainSize","dial",null,"顆粒大小","選填"],["jitter","dial",null,"抖動","選填"],["reverb","dial",null,"殘響","選填"],["room","dial",null,"空間大小","選填"],["delay","dial",null,"延遲","選填"],["feedback","dial",null,"迴授","選填"],["echo","dial",null,"回聲","選填"],["smear","dial",null,"拖影","選填"],["reverse","flag",null,"倒放","選填"],["crt","flag",null,"映像管效果","選填"],["glitch","flag",null,"故障效果","選填"]],"zh":"顆粒影音效果","desc":"調節影片切片、速度與迴響等旋鈕，擷取畫面為無聲影片。","one":[],"prompt":"把雨滴片段切成細碎的節奏，再倒放成一場向上的雨。","short":"調整影片切片和播放節奏"},{"name":"Video Resizer","params":[["video","media",null,"來源影片","必填"],["mode","text",["fit","fill"],"操作模式","有預設"],["aspect","text",["9:16","16:9","1:1","4:5","21:9"],"畫面比例","選填"],["stage","flag",null,"匯出畫布","選填"]],"zh":"影片改尺寸","desc":"轉換影片比例，指定保留完整畫面或填滿畫布。","one":[],"prompt":"把橫拍的樂隊影片放進 9∶16 直式畫面，保留兩邊的樂手。","short":"切換比例並控制取景方式"},{"name":"Video Sketch","params":[["video","media",null,"來源影片","必填"],["color","text",["#FF5E5E","#FFAE5E","#FFD85E","#A8FF5E","#5EFF8E","#5EFFD8","#5EE0FF","#5E8EFF","#8E5EFF","#D85EFF","#FF5EB8","#FFFFFF","#A0A0A0","#404040"],"顏色","有預設"],["line","stroke",null,"線條筆劃","有預設"],["highlight","stroke",null,"重點筆劃","有預設"],["motion","text",["None","Fade","Draw In","Jitter"],"動態效果","有預設"],["lineWidth","fraction",null,"線寬","選填"],["opacity","fraction",null,"不透明度","選填"],["entrance","fraction",null,"進場時間","選填"],["exit","fraction",null,"離場時間","選填"],["stage","flag",null,"匯出畫布","選填"]],"zh":"影片塗鴉","desc":"把兩組線條畫在影片上，安排筆劃進場和離場時間。","one":[],"prompt":"在滑板起跳的一刻，沿跳躍方向畫出兩道金色弧線。","short":"在影片上加動畫筆劃"},{"name":"Webcam Set","params":[["captureAfter","seconds",null,"擷取前等待","有預設"],["scale","fraction",null,"縮放","選填"],["choke","fraction",null,"收縮邊緣","選填"],["feather","fraction",null,"邊緣羽化","選填"],["smoothing","fraction",null,"平滑程度","選填"],["brightness","fraction",null,"亮度","選填"],["contrast","fraction",null,"對比度","選填"],["background","media",null,"背景圖片","選填"],["recordSeconds","seconds",null,"錄製秒數","選填"]],"zh":"鏡頭背景","desc":"以預錄片段作虛擬攝影機來源，調整背景邊緣及取景時間。","one":[],"prompt":"把這段預錄人像放進太空站，柔化髮絲邊緣後擷取一張照片。","short":"為預錄的虛擬鏡頭換背景"},{"name":"Weirdcore","params":[["video","media",null,"來源影片","必填"],["first","text",["Fry","Cutter","Smooth","Tape","Emboss","Shake","Blocks","Drift","Melt","Echo"],"第一種效果","有預設"],["second","text",["Fry","Cutter","Smooth","Tape","Emboss","Shake","Blocks","Drift","Melt","Echo"],"第二種效果","有預設"],["intensity","fraction",null,"效果強度","選填"],["sharpen","fraction",null,"銳利度","選填"],["contrast","fraction",null,"對比度","選填"],["saturation","fraction",null,"飽和度","選填"],["grain","fraction",null,"顆粒","選填"],["crunch","fraction",null,"壓縮失真","選填"],["depth","fraction",null,"深度","選填"],["offset","fraction",null,"偏移","選填"],["colorShift","fraction",null,"顏色偏移","選填"],["decay","fraction",null,"衰減","選填"],["bleach","fraction",null,"漂白強度","選填"],["tracking","fraction",null,"錄影帶循跡偏差","選填"],["scanlines","fraction",null,"掃描線","選填"],["colorBleed","fraction",null,"色彩滲漏","選填"],["tapeWarp","fraction",null,"錄影帶扭曲","選填"],["static","fraction",null,"雜訊","選填"],["recordSeconds","seconds",null,"錄製秒數","有預設"]],"zh":"實驗影像","desc":"疊加兩種影像特效，調整顆粒、色偏或錄影帶失真。","one":[],"prompt":"把地鐵片段疊上殘影和錄影帶失真，像一段舊夢。","short":"疊加兩種實驗影像特效"},{"name":"Whisk","params":[["prompt","text",null,"提示詞","必填"],["variation","fraction",null,"變化程度","選填"],["subject","media",null,"主體素材","選填"],["scene","media",null,"場景參考圖","選填"],["styleImage","media",null,"風格參考圖","選填"]],"zh":"參考圖混合","desc":"分別提供主體、場景和風格參考圖，調整變化程度。","one":[],"prompt":"用第一張的貓、第二張的車站，畫成第三張的水彩風格。","short":"混合主體、場景與風格參考圖"}], types={"media":["圖庫素材","圖片或影片，可來自上一步"],"file":["本機檔案","電腦上的檔案路徑"],"text":["文字或選項","例如提示詞、字型或畫幅"],"lines":["多行文字","1 至 20 個鏡頭的描述"],"branches":["提示詞分支","1 至 20 組，每組 1 至 8 步"],"color":["色碼","例如 #1A73E8"],"point":["座標","畫面中心寫成 [0.5, 0.5]"],"rectangle":["矩形選框","左上角與右下角的座標"],"stroke":["筆劃或拖曳","一串座標，最多 4,096 點"],"fraction":["比例","0 至 1，代表滑桿的相對位置"],"pixels":["像素尺寸","4 至 512 像素"],"offset":["標籤位移","以 5 像素為一步，範圍 ±2,045"],"dial":["旋鈕調節","垂直拖動 ±145 像素，正值增加"],"seconds":["秒數","0.1 至 120 秒"],"count":["整數數值","1 至 300，例如印刷份數"],"shotCount":["每場鏡頭數","1 至 20 個鏡頭"],"flag":["開關","開啟或關閉功能"]}, live=[["Image Extract","original","把海港、時鐘、紙傘和電車拆開","這張圖拆出 1 張背景和 3 張透明前景。你可以指定匯出範圍，再調整展開距離和預覽底色。","image layers view depth paper"],["Parallax Poster","frame","讓四個圖層前後移動","把拆好的四層交給 Parallax Poster。CLI 可指定圖層順序、鏡頭角度、幀率與片長。這段成片有 144 幀，長 6 秒。","backdrop foreground spacing orbit fps length"],["Sticker Maker","cutout","沿着車身畫出一張貼紙","CLI 把一連串座標連成筆劃，選中電車，匯出有白邊的透明 PNG。選擇印刷排版時，還能指定 A4 紙張、份數和貼紙長邊。","photo selection cutoutOnly edge format copies"],["SVG Editor","crest","讓徽章上的車號可以再改","CLI 匯出分層 SVG，保留可編輯的「27」。這個檔案含四張內嵌圖片，紅傘和電車能分開移動。","headline ink size align rotation opacity"],["Collage","collage","把兩張透明前景寄上明信片","沿用剛拆出的紅傘與電車。CLI 分別拖動兩個物件，再把航空郵戳放在右上角。","sticker move secondSticker secondMove stamp stampMove"],["Image Brush","brush","用整張夜景照片畫一條螺旋","CLI 指定一張圖作筆刷，沿座標路徑落筆。改變密度與間距，沿途的車燈會彼此交疊或分開。","stamp brush stroke spacing scatter size"],["Blueprint Editor","room","把書房改成海港候車室","CLI 先在平面圖上移動家具，再請 Flow 繪製窗外可見海港的新視角。這次同時保存了平面圖和室內效果圖。","room firstObject firstMove perspective notes render"],["Form Fill","metal","把「27」壓成金屬圖案","用文字填滿圓形，指定材質和排版。CLI 從畫布取回透明背景的金屬圖案。","text shape layout ink material render"]]
+const all=sel=>Array.from(document.querySelectorAll(sel))
+const press=(set,value,key)=>all(set).forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[key]===value)))
+const shelf=document.querySelector('.shelf'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let ticket=0
+function animateShelf(){
+ ticket=0
+ const small=innerWidth<=740
+ const fold=reduce.matches?0:Math.max(0,Math.min(1,scrollY/(shelf.offsetHeight*.9),(innerHeight*.36-shelf.getBoundingClientRect().top)/(shelf.offsetHeight*.83)))
+ const progress=fold*fold*(3-2*fold)
+ shelf.style.setProperty('--fan',1-.97*progress)
+ shelf.style.setProperty('--spread',(innerWidth<=900 && !small ? .85 : 1)-.58*progress)
+ shelf.style.setProperty('--drop',.19*progress)
+}
+function schedule(){if(!ticket)ticket=requestAnimationFrame(animateShelf)}
+window.addEventListener('scroll',schedule,{passive:true})
+window.addEventListener('resize',schedule)
+reduce.addEventListener('change',schedule)
+animateShelf()
+
+const perspective=get('perspective'),limit=get('layerLimit'),depth=get('depth'),movie=get('movie'),planes=get('planes')
+let paper='#EDF3FF',visibility=[true,true,true,true]
+const titles=['海港','時鐘','紙傘','電車']
+function syncCommand(){
+ const chosen={all:'匯出全部圖層',foreground:'只匯出前景',background:'只匯出背景'}[limit.value]
+ const viewpoint=perspective.options[perspective.selectedIndex].textContent
+ const fraction=Number(depth.value)/100
+ get('distance').textContent=depth.value+'%'
+ planes.style.setProperty('--amt',fraction)
+ planes.style.setProperty('--gap',(fraction**.68)*67+'%')
+ const in3D=perspective.value==='Explode'
+ get('exRequest').textContent='請用 Google Flow CLI 的 Image Extract 處理我的圖片，'+chosen+'，使用'+viewpoint+'，'+(in3D?'圖層間距 '+depth.value+'%，':'')+'預覽底色 '+paper+'。先確認原圖、專案和點數，只預覽設定，不要上傳或生成。'
+ get('exCommand').textContent='google-flow-cli tools run --project PROJECT_ID --tool "Image Extract" --set "image=gallery:IMAGE_ID" --set "layers='+limit.value+'" --set "view='+perspective.value+'"'+(in3D?' --set "depth='+fraction+'"':'')+' --set "paper='+paper+'" --dry-run --max-credits 0 --json'
+}
+function syncLayers(){
+ for(const btn of all('[data-layer]')){
+  const idx=Number(btn.dataset.layer)
+  btn.setAttribute('aria-pressed',String(visibility[idx]))
+  get('plane'+idx).classList.toggle('off',!visibility[idx])
+ }
+ planes.setAttribute('aria-label',perspective.selectedOptions[0].text+'。顯示'+(titles.filter((n,i)=>visibility[i]).join('、')||'空白畫布'))
+}
+function changeView(view){
+ press('[data-view]',view,'view')
+ const original=view==='original',film=view==='film',isStatic=film||original
+ if(!film)movie.pause()
+ get('original').hidden=!original
+ movie.hidden=!film
+ planes.hidden=isStatic
+ get('toggles').hidden=isStatic
+ get('workCaption').hidden=!isStatic
+ get('workCaption').textContent=original?'拆層前的海報原圖':'Parallax Poster · 6 秒 · 24 fps · 無聲'
+ if(film){
+  if(movie.ended)movie.currentTime=0
+  movie.play().catch(()=>{if(!movie.hidden)get('workCaption').textContent='請按影片的播放鍵觀看 6 秒成片'})
+ }
+ if(!isStatic){
+  perspective.value=view
+  planes.classList.toggle('flat',view==='2D View'||Number(depth.value)===0)
+  syncCommand()
+  syncLayers()
+ }
+}
+function updatePaper(hex){
+ paper=hex
+ press('[data-color]',paper,'color')
+ document.querySelector('.workbench').style.setProperty('--paper',paper)
+ changeView(perspective.value)
+}
+function filterLayers(){
+ visibility=titles.map((t,i)=>limit.value==='all'||(i===0?limit.value==='background':limit.value==='foreground'))
+ changeView(perspective.value)
+}
+all('[data-view]').forEach(el=>el.onclick=()=>changeView(el.dataset.view))
+all('[data-color]').forEach(el=>el.onclick=()=>updatePaper(el.dataset.color))
+all('[data-layer]').forEach(el=>el.onclick=()=>{const i=Number(el.dataset.layer);visibility[i]=!visibility[i];syncLayers()})
+limit.onchange=filterLayers
+perspective.onchange=()=>changeView(perspective.value)
+depth.oninput=()=>{planes.classList.add('sliding');changeView('Explode')}
+depth.onchange=()=>planes.classList.remove('sliding')
+get('reset').onclick=()=>{
+ limit.value='all';perspective.value='Explode';depth.value='70'
+ filterLayers();updatePaper('#EDF3FF')
+}
+updatePaper(paper)
+
+const findTool=name=>catalogue.find(it=>it.name===name)
+const list=get('toolList'),search=get('search')
+const item=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}
+const terms=(arr,q)=>arr.join(' ').toLocaleLowerCase().includes(q)
+function fieldRow([id,kind,values,label,status],extended){
+ const row=item('div','','field')
+ row.append(item('strong',label),item('code',id),item('small',extended?status:types[kind][0]))
+ if(extended){
+  const hint=values?'可選值　'+values.map(String).join(' ／ '):types[kind][1]
+  row.append(item('div',types[kind][0]+'　·　'+hint,'options'))
+ }
+ return row
+}
+function showTool(){
+ const selected=findTool(list.value)
+ get('toolDetail').hidden=!selected
+ get('empty').hidden=!!selected
+ if(!selected)return
+ const {name,zh,desc,params,prompt}=selected
+ get('cnName').textContent=zh
+ get('enName').textContent=name
+ get('purpose').textContent=desc
+ get('toolTotal').textContent=params.length+' 個欄位'
+ get('promptLine').textContent=prompt
+ get('toolText').textContent='請用 Google Flow CLI 的「'+name+'」完成這項工作。'+prompt+'先告訴我需要的素材和預計點數，等我同意再上傳或製作。'
+ const q=search.value.trim().toLowerCase()
+ const matches=p=>terms([p[0],p[3]],q)
+ let short=params
+ if(q)short=params.filter(matches).concat(params.filter(p=>!matches(p)))
+ get('shortFields').replaceChildren(...short.slice(0,5).map(p=>fieldRow(p,false)))
+ get('longFields').replaceChildren(...params.map(p=>fieldRow(p,true)))
+ get('longLabel').textContent='查看全部 '+params.length+' 個欄位與輸入規則'
+ document.querySelector('.extend').open=false
+}
+function refine(selected){
+ const q=search.value.trim().toLowerCase()
+ const options=catalogue.filter(t=>terms([t.name,t.zh,t.desc,t.short,t.prompt,...t.params.flatMap(p=>[p[0],p[3]])],q))
+ list.replaceChildren(...options.map(t=>new Option(t.zh+' · '+t.name,t.name)))
+ get('found').textContent=options.length+' / '+catalogue.length
+ list.disabled=!options.length
+ get('allTools').hidden=!q
+ if(options.some(e=>e.name===selected))list.value=selected
+ showTool()
+}
+function gotoTool(name){
+ search.value='';refine(name)
+ const target=document.querySelector('.finder')
+ target.scrollIntoView({block:'start'})
+ list.focus({preventScroll:true})
+}
+list.onchange=showTool
+search.oninput=()=>refine(list.value)
+get('allTools').onclick=()=>{search.value='';refine(list.value||'Image Editor');search.focus()}
+all('[data-tool]').forEach(el=>el.onclick=()=>gotoTool(el.dataset.tool))
+function showcase(name){
+ const [t,src,head,info,keys]=live.find(d=>d[0]===name)
+ const tool=findTool(t)
+ press('[data-example]',name,'example')
+ get('specialName').textContent=name+'　·　'+tool.params.length+' 個欄位'
+ get('specialTitle').textContent=head;get('specialDesc').textContent=info
+ const art=get('workZoom')
+ art.src=all('[data-example]').find(e=>e.dataset.example===name).querySelector('img').src
+ art.alt=head+'，'+(name==='Image Extract'?'拆層前的原圖':name==='Parallax Poster'?'影片畫格':'工具實測作品')
+ art.parentElement.dataset.art=src
+ get('specialKeys').replaceChildren(...keys.split(' ').map(key=>{
+  const row=item('span',tool.params.find(p=>p[0]===key)[3])
+  row.append(item('code',key))
+  return row
+ }))
+ get('specialOpen').textContent='查看全部 '+tool.params.length+' 項及提示詞 →'
+ get('specialOpen').onclick=()=>gotoTool(name)
+}
+all('[data-example]').forEach(el=>el.onclick=()=>showcase(el.dataset.example))
+refine('Image Editor')
+showcase('Image Extract')
+const photoDialog=get('photo')
+all('button[data-zoom]').forEach(btn=>btn.onclick=()=>{
+ get('large').src=btn.querySelector('img').src
+ get('large').alt=btn.dataset.zoom
+ get('zoomTitle').textContent=btn.dataset.zoom
+ photoDialog.showModal()
+})
+get('dismiss').onclick=()=>photoDialog.close()
+photoDialog.addEventListener('click',event=>{if(event.target===photoDialog)photoDialog.close()})
+</script>
+</body>
+</html>
