@@ -418,7 +418,7 @@ dialog img{max-width:100%;max-height:76dvh;display:block;margin:auto;border-radi
 <main>
 <section class="hero" aria-label="Google Flow CLI 簡介">
  <div class="heroText">
-  <span class="version">非官方工具 <span>·</span> v0.3.5</span>
+  <span class="version">非官方工具 <span>·</span> v0.3.6</span>
   <h1>Google Flow <b>CLI</b></h1>
   <p>讓 Agent 操作 42 款 Flow 工具，<wbr><span>從拆圖層到製作動態海報。</span></p>
   <div class="heroActions">
@@ -432,16 +432,16 @@ dialog img{max-width:100%;max-height:76dvh;display:block;margin:auto;border-radi
 <section id="install" class="wrap installation" aria-labelledby="install-title">
  <div>
   <div class="kicker"><span class="pip red"></span> macOS · Windows · Linux</div>
-  <h2 id="install-title">貼一句話，<br>讓 Agent 幫你安裝。</h2>
-  <p class="muted">把提示貼給電腦上的 Codex 或 Claude Code。允許它執行指令後，它會安裝 CLI 和 Skill，帶你開始創作。</p>
+  <h2 id="install-title">貼一段提示，<br>收到第一張圖。</h2>
+  <p class="muted">把這段提示貼給可在電腦上開啟瀏覽器的 Codex 或 Claude Code。你也可以把「雨夜電車貓」換成想畫的題材。</p>
   <a class="repoLink" href="https://github.com/Toolsai/Google-Flow-CLI" target="_blank" rel="noopener noreferrer">GitHub <span>/</span> Toolsai <span>/</span> Google-Flow-CLI <span aria-hidden="true">↗</span></a>
  </div>
  <div class="setupBox">
   <div class="setupTop"><b>貼給 Agent</b><button class="copy" type="button" data-copy="setup">複製安裝提示</button></div>
-  <p id="setup">請從 https://github.com/Toolsai/Google-Flow-CLI
-按照 docs/INSTALL.md 幫我安裝 Google Flow CLI 和 Skill。
-確認有 42 款工具和 4 個案例，打開互動教學，帶我做第一件作品。</p>
-  <p class="setupNote">首次安裝需要連網。開始製作時，由你登入 Google 並確認點數。</p>
+  <p id="setup">請從 https://github.com/Toolsai/Google-Flow-CLI 下載最新版，按 docs/INSTALL.md 安裝 Google Flow CLI 和 Skill。
+核對 42 款工具和 4 個案例，打開互動教學，讓我在獨立視窗登入 Google。
+登入後請自動建立新專案，用預設的「雨夜電車貓」生成第一張圖。只准生成 1 張，報價必須是 0 點。完成後顯示原圖和前後點數。</p>
+  <p class="setupNote">你親自登入，Agent 負責其餘步驟。圖片會使用一次生成額度。電腦可能要求你批准安裝或開啟瀏覽器。</p>
  </div>
 </section>
 <section class="wrap feature" id="labs">
@@ -796,7 +796,7 @@ dialog img{max-width:100%;max-height:76dvh;display:block;margin:auto;border-radi
 <section id="try" class="wrap reading">
  <div class="kicker"><span class="pip"></span> 創作案例</div>
  <h2>你想做哪一件作品？</h2>
- <p class="lead">安裝後開新對話，把提示交給 Agent。四個案例都先規劃，等你確認才製作。</p>
+ <p class="lead">完成第一張圖後，可以再挑戰這四個案例。把提示交給 Agent，先看計劃，確認後再製作。</p>
  <div class="tabs" role="group" aria-label="挑選一個案例"><button data-case="product" aria-pressed="true">商品短片</button><button data-case="cover">貼紙封面</button><button data-case="layers">海報拆層</button><button data-case="chimes">離線混音</button></div>
  <div class="plan">
   <div><p class="eyeline">交給 Agent</p><p class="prompt" id="request"></p><button class="copy" data-copy="request">複製提示詞</button></div>
@@ -804,7 +804,11 @@ dialog img{max-width:100%;max-height:76dvh;display:block;margin:auto;border-radi
  </div>
 </section>
 <section id="first" class="wrap before">
- <div><h2>第一次正式製作</h2><ol><li><strong>你自己登入。</strong>請 Agent 說明會打開哪個瀏覽器，密碼和驗證碼由你輸入。</li><li><strong>確認素材和報價。</strong>指定專案、可上傳的檔案和點數上限。費用不明時先停下來。</li><li><strong>收到成品後核對。</strong>請 Agent 提供檔案位置和用量。短片要檢查片長和聲音，拆層要檢查透明度。</li></ol>
+ <div><h2>你的第一張圖</h2><ol>
+  <li><strong>在獨立視窗登入。</strong>首圖指令會開啟 Google Flow 和教學兩個分頁。請選 Google Flow 分頁，只在 Google 頁面輸入帳戶資料。看到 Flow 首頁後，Mac 請在這個新視窗按 <strong>⌘ Q</strong>，Windows 或 Linux 請關閉這個專用瀏覽器的所有視窗。</li>
+  <li><strong>讓 CLI 查價。</strong>CLI 會開一個新專案。只有 Nano Banana 3 顯示 0 點，才會提交一張正方形插畫。毋須自己按生成。</li>
+  <li><strong>在對話收圖。</strong>Agent 會顯示原圖和前後點數。若結果不明，請先查看原工作紀錄，避免重複生成。</li>
+ </ol>
  <a href="#install" class="tease">查看安裝提示 <span aria-hidden="true">↑</span></a></div>
  <img src="assets/sky.webp" alt="紅紙飛機飛出三層藍天畫面" loading="lazy">
 </section>
@@ -812,7 +816,7 @@ dialog img{max-width:100%;max-height:76dvh;display:block;margin:auto;border-radi
  <h2>常見問題</h2>
  <details><summary>可以自己安裝嗎？</summary><p>核對分享來源後，把完整 ZIP 解壓，執行對應平台的 Install-Mac.command、Install-Windows.bat 或 Install-Linux.sh。Windows 版本已在相容環境測試，仍待原生桌面驗收。</p></details>
  <details><summary>Skill 是甚麼？Agent 沒找到怎麼辦？</summary>
-<p>Skill 是給 Agent 的操作指南，內有案例和注意事項。安裝器已將它放到本機 Codex 和 Claude Code 的個人資料夾。試試開新對話，Codex 輸入 <code>$google-flow-cli</code>，Claude Code 輸入 <code>/google-flow-cli</code>，再加上你的要求。</p>
+<p>Skill 是給 Agent 的操作指南，內有案例和注意事項。安裝完成後，Agent 可直接讀取這份指南。也可以在新對話使用，Codex 輸入 <code>$google-flow-cli</code>，Claude Code 輸入 <code>/google-flow-cli</code>，再加上你的要求。</p>
 <p>其他能使用本機檔案的 Agent 可以直接讀 <code>~/.agents/skills/google-flow-cli/SKILL.md</code>。如果它只能聊天，無法執行你電腦的指令，請改用有本機操作權限的 Agent。</p></details>
 <details><summary>除了四個案例，它還能做甚麼？</summary>
 <p>你可以描述一張圖、用參考圖改圖、讓同一角色出現在不同場景、把圖片變成影片、做批量工作或把多個步驟串起來。它也能在本機剪片、截幀和混音。部分後製需要 FFmpeg 和 FFprobe。</p>

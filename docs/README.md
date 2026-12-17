@@ -1,4 +1,4 @@
-# Google Flow CLI 0.3.5
+# Google Flow CLI 0.3.6
 
 獨立開發的非官方工具。安裝程式只處理目前使用者的 CLI、教學和 Skill，不替你安裝 Agent、修改全機 PATH、連接 MCP 伺服器或登入 Google。
 
@@ -15,6 +15,12 @@
 | Linux 桌面 | Install-Linux.sh | Chrome 或 Chromium |
 
 安裝器優先使用現有的 Node.js 22.13 或以上及 npm。若缺少，會在支援的 x64 或 ARM64 系統下載 Node.js 24.19.0，核對 SHA-256，安裝專用執行檔及其授權文件。Linux 需要相容的 glibc、tar、gzip、curl 或 wget 和 SHA-256 工具。Windows 下載時需要系統的 curl、certutil、findstr、tar。若電腦限制執行未簽署程式，請先核實來源和政策，不要關閉安全設定。若 Linux 開成文字，在解壓位置開啟終端機，執行 `sh ./Install-Linux.sh`。
+
+## 第一張圖
+
+把[首頁安裝提示](https://toolsai.github.io/Google-Flow-CLI/#install)貼給本機 Agent。若已安裝，可直接說「用 Google Flow CLI 在新專案做預設雨夜電車貓，我會親自登入，確認 0 點才做 1 張，顯示原圖和前後點數。」
+
+專用視窗會開啟 Google Flow 和互動教學。請在 Google Flow 分頁登入。看到 Flow 首頁後，在這個專用 Chrome 按 **⌘ Q**（Mac），或關閉該專用瀏覽器的所有視窗（Windows 和 Linux）。CLI 會繼續查價及生成。若沒有權限啟動瀏覽器，請只批准當次操作。請保留原工作資料夾，方便核對成品。
 
 ## 讓 Agent 推薦
 

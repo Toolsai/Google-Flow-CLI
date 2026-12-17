@@ -6,17 +6,19 @@
 
 Google Flow CLI 是獨立開發的非官方工具。你描述效果，Agent 就能設定圖層、鏡頭和片長。下次換張海報，也可以沿用同一組設定。
 
-## 用一句話安裝
+## 從安裝到第一張圖
 
-把下面整段貼給能在你電腦執行指令的 Codex、Claude Code 或其他 Agent。網址已經包含在內。
+把下面整段貼給可以在你電腦執行指令和開啟瀏覽器的 Agent。你可以把預設題材換成自己想畫的畫面。
 
 ```text
-請從 https://github.com/Toolsai/Google-Flow-CLI
-按照 docs/INSTALL.md 幫我安裝 Google Flow CLI 和 Skill。
-確認有 42 款工具和 4 個案例，打開互動教學，帶我做第一件作品。
+請從 https://github.com/Toolsai/Google-Flow-CLI 下載最新版，按 docs/INSTALL.md 安裝 Google Flow CLI 和 Skill。
+核對 42 款工具和 4 個案例，打開互動教學，讓我在獨立視窗登入 Google。
+登入後請自動建立新專案，用預設的「雨夜電車貓」生成第一張圖。只准生成 1 張，報價必須是 0 點。完成後顯示原圖和前後點數。
 ```
 
-支援 macOS、Windows 和 Linux 桌面。首次安裝需要連網。Skill 讓 Agent 懂得搜尋案例、選工具和檢查用量。製作時由你登入 Google 並確認素材和點數。
+專用視窗會開啟 Google Flow 和互動教學。請在 Google Flow 分頁登入。看到 Flow 首頁後，在這個專用 Chrome 按 **⌘ Q**（Mac），或關閉該視窗（Windows 和 Linux）。Agent 會繼續製作。這項操作會在你的 Flow 帳戶建立新專案，並使用一次圖片額度。若報價不明或需要點數，CLI 會停下。
+
+首次安裝需要連網。部分電腦會要求你批准安裝或開啟瀏覽器。只想安裝的話，保留提示的第一句即可。
 
 <details>
 <summary><strong>自行安裝與首次登入</strong></summary>
@@ -29,7 +31,7 @@ Google Flow CLI 是獨立開發的非官方工具。你描述效果，Agent 就�
 | Windows | `Install-Windows.bat` | Chrome 或 Edge |
 | Linux 桌面 | `Install-Linux.sh`，選「在終端機執行」 | Chrome 或 Chromium |
 
-安裝後開新對話，請 Agent 找出「海報拆層」案例。如果需要登入 Flow，請親自在專用瀏覽器處理，切勿把密碼、驗證碼或 Cookie 交給 Agent。Windows 已做相容環境測試，仍待原生桌面驗收。
+安裝後可直接請 Agent 讀取已安裝的 Skill，或在新對話輸入「用 Google Flow CLI 找出海報拆層案例」。如果需要登入 Flow，請親自在專用瀏覽器處理，切勿把密碼、驗證碼或 Cookie 交給 Agent。Windows 已做相容環境測試，仍待原生桌面驗收。
 
 [查看安裝、更新和移除方法](docs/README.md)
 

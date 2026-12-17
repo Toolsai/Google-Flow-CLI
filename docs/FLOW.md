@@ -2,6 +2,19 @@
 
 你下指令，Agent 執行 `google-flow-cli`，CLI 再向 Google Flow 送出工作。你也可以自行在終端機執行指令，毋須 Agent 或本機伺服器。請先按 [安裝說明](README.md) 登入你自己的專用瀏覽器。
 
+## 從登入到第一張圖
+
+只想查看教學可執行 `google-flow-cli guide open`。以下首圖指令會一併打開教學，只在同意建立新專案和生成一張圖片時執行最後一行。CLI 只接受 0 點，並會使用一次圖片額度。
+
+```sh
+google-flow-cli first-image --dry-run --json
+google-flow-cli first-image --job first-picture --confirm --max-credits 0 --json
+```
+
+預設題材是「雨夜電車貓」，可加 `--prompt "你的畫面"`。程式會在獨立視窗開啟 Google Flow 和互動教學。本人在 Google Flow 分頁登入並退出這個專用瀏覽器後，CLI 會建立新專案，在 Flow 編輯器內核對價格，再經 HTTP 提交一次。CLI 會在同一個資料夾保存原圖、登入代號、工作紀錄和 `result.json`。後續操作可用 `--account` 加上回傳的代號。
+
+遇到權限問題，請只授予該次指令的執行權限。如工作資料夾已存在，查 `result.json` 或用 `batch status --job first-picture --json` 查看已建立的佇列。不要另建工作重送。若登入時中斷，尚未建立佇列，請先核對原專用視窗和帳戶。
+
 ## 可以直接交給 Agent 的例子
 
 > 請在我的 Flow 專案準備一張向日葵海報，先用 `--dry-run` 預覽。經我同意後，才以 `--web-http` 提交一次。只接受 0 點的報價。如未能確認結果，請先查看圖庫，避免重複提交。

@@ -177,12 +177,12 @@ function install(){
   if(!rollbackFailed)for(const {tmp} of work)if(tmp)rmSync(tmp,{recursive:true,force:true,maxRetries:3});
   rmSync(lock,{recursive:true,force:true});
  }
- console.log('\nGoogle Flow CLI '+release.version+' installed. Codex and Claude Code skills are ready.');
+ console.log('\nGoogle Flow CLI '+release.version+' installed. Skill files installed for Codex and Claude Code.');
  console.log(path.join(app,name+(windows?'.cmd':'')));
  console.log('\n開啟新手教學  /  Start here');
  console.log(pathToFileURL(path.join(app,'start.html')).href);
- console.log('\n開啟新的 Agent 對話，試試這一句');
- console.log('「請用 Google Flow CLI 帶我做一條直式商品短片和封面，告訴我需要甚麼素材和多少點數。」');
+ console.log('\n安裝完成。請 Agent 讀取以上版本的 Skill，繼續你的要求。');
+ console.log('第一張圖可試「請用 Google Flow CLI 在新專案製作雨夜電車貓，我親自登入，只生成一張 0 點圖片。」');
 }
 try{install()}catch(error){
  console.error('Setup failed: '+error.message);
