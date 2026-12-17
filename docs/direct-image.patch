@@ -1,0 +1,192 @@
+--- a/src/browser.js
++++ b/src/browser.js
+@@ -115,7 +115,7 @@
+   await page.locator('body').waitFor({ state: 'visible' });
+ }
+
+-export const promptBox=page=>page.getByRole('textbox',{name:'What do you want to create?',exact:true}).filter({visible:true});
++export const promptBox=page=>page.getByRole('textbox',{name:/^(What do you want to create[?]|Describe the image)$/}).filter({visible:true});
+
+ // During a view transition Flow can render both editors. Only wait on indexed
+ // locators. All actual reads and writes still require a unique match.
+@@ -129,13 +129,34 @@
+   throw Object.assign(new Error('Flow did not settle on one visible prompt. Check the project before continuing.'),{code:'AMBIGUOUS_PROMPT'});
+ }
+
++// Only dismiss the product tour, never a consent or account dialog.
++export async function dismissFlowTour(page) {
++  const tour=page.getByText(/powerful updates to Google Flow/i).first();
++  if(await tour.isVisible())await page.getByRole('button',{name:'Skip',exact:true}).click();
++}
++
+ // Agent mode is remembered across projects in the dedicated profile.
+ // A read-only gallery visit does not need to change the composer.
+-export async function readyComposer(page,{write=true}={}) {
++export async function readyComposer(page,{write=true,image=false}={}) {
+   const settings=page.getByRole('button',{name:'Settings trigger',exact:true});
+   const agent=page.getByRole('button',{name:'Flow Agent',exact:true,pressed:true});
+   const panel=page.getByRole('separator',{name:'Resize agent panel',exact:true});
+-  await settings.or(agent).or(panel).first().waitFor({timeout:45000});
++  const chat=page.getByRole('button',{name:/^Agent settings,/});
++  const controls=settings.or(agent).or(panel);
++  await (image||!write?controls.or(chat):controls).first().waitFor({timeout:45000});
++  if(write&&image){
++    await dismissFlowTour(page);
++    if(!await settings.isVisible()&&await chat.isVisible()){
++      // A slash command must start in a single, empty chat editor.
++      const editor=page.locator('[contenteditable=true]:visible:not([aria-label="Editable text"])');
++      if(await editor.count()!==1 || (await editor.innerText()).trim())
++        throw new Error('Expected one empty Flow chat editor. Preserve any draft before continuing.');
++      await editor.press('/');
++      await page.getByRole('option',{name:/^\/image Generate an image directly$/}).click();
++      await page.getByRole('textbox',{name:'Describe the image',exact:true}).waitFor();
++      await settings.waitFor();
++    }
++  }
+   if(!write||await settings.isVisible())return;
+   if(await panel.isVisible()){
+     const back=page.getByRole('button',{name:'Back',exact:true});
+--- a/src/creation.js
++++ b/src/creation.js
+@@ -7,7 +7,8 @@
+ import {author,notice} from './desk.js';
+ import {projectPage,browserProfile} from './browser.js';
+ import {interval,waitForInterval,recordSubmission} from './interval.js';
+-import {writeFile} from 'node:fs/promises';
++import {randomUUID} from 'node:crypto';
++import {lstat,readFile,rename,writeFile} from 'node:fs/promises';
+ import {join} from 'node:path';
+ import {webAction,checkWebReceipt} from './web-http.js';
+
+@@ -56,6 +57,25 @@
+  const opts={...v,...cliSources(v),allowLocalImport:true,agreeVideo:v['agree-video']};
+  return (kind==='image'?imageQuote:videoQuote)(page,v.project,opts);
+ }
++// Called only for a waiting item inside processJob's SQLite worker lock.
++// Never replace evidence of a possible submission or follow a receipt symlink.
++export async function archiveUnusedReceipt(dir,mode){
++ const file=join(dir,'web-http.json');
++ const info=await lstat(file).catch(error=>{
++   if(error.code!=='ENOENT')throw error;
++ });
++ if(!info)return false;
++ const blocked=()=>refuse('Inspect the existing HTTP receipt before continuing. Do not resubmit.','HTTP_UNCONFIRMED');
++ if(!info.isFile())throw blocked();
++ let proof;
++ try{proof=JSON.parse(await readFile(file,'utf8'))}catch{throw blocked()}
++ if(proof?.source!=='no_http_submission_observed'||proof.preparedBy!=='flow_web'||
++    proof.mode!==mode||proof.posts!==0||proof.matchingGoogleId!==false||
++    proof.uncertain||proof.rejected||proof.status!=null||proof.quoteCredits!=null)throw blocked();
++ await rename(file,join(dir,'web-http.unused-'+randomUUID()+'.json'));
++ return true;
++}
++
+ export async function continueQueue(page,cmd,v){
+  if(!v.job)throw new Error('Specify --job.');
+  const job=readJob(v.job);
+@@ -73,17 +93,23 @@
+  process.on('SIGINT',pause);process.on('SIGTERM',pause);
+  let transport,result,clipId;
+  try{
+-   if(v['web-http']){
+-     if(job.items.length!==1||job.items[0].state!=='waiting')throw refuse('Use a new single job for --web-http. Resume saved jobs through batch run.');
+-     transport=await webAction(page,{project:job.project,prompt:job.items[0].prompt,kind,
+-       sourceId:job.settings.start,maxCredits:job.settings.maxCredits,
+-       inputIds:many(job.settings.reference).filter(id=>mediaId.test(id))});
+-   }
++   if(v['web-http']&&(job.items.length!==1||job.items[0].state!=='waiting'))
++     throw refuse('Use a new single job for --web-http. Resume saved jobs through batch run.');
+    const operations=config=>{
+       const flags={...config,allowLocalImport:true,agreeVideo:!!v['agree-video'],timeout:v.timeout};
+       const ops=config.kind==='video'?videoOperations(page,flags):imageOperations(page,flags);
+       const {prepare,submit}=ops;
+-      ops.prepare=async(...args)=>await waitForInterval(profile,gap,()=>stopped)?prepare(...args):[];
++      ops.prepare=async(...args)=>{
++        if(!await waitForInterval(profile,gap,()=>stopped))return [];
++        const mode=kind==='image'?'image':config.start?'i2v':'t2v';
++        const resume=job.items.length===1&&await archiveUnusedReceipt(v.job,mode);
++        if(v['web-http']||resume){
++          transport=await webAction(page,{project:job.project,prompt:job.items[0].prompt,kind,
++            sourceId:config.start,maxCredits:config.maxCredits,
++            inputIds:many(config.reference).filter(id=>mediaId.test(id))});
++        }
++        return prepare(...args);
++      };
+       ops.submit=async()=>{transport?.arm(kind==='video'?ops.quote:ops.quote?.credits);recordSubmission(profile);return submit()};
+       return ops;
+    };
+--- a/src/images.js
++++ b/src/images.js
+@@ -7,7 +7,7 @@
+ const normalized = s => s.replace(/\s+/g,' ').trim();
+ async function inProject(page,id) {
+   if (page.url().split('?')[0] !== projectPage(id)) await visit(page,projectPage(id));
+-  await readyComposer(page);
++  await readyComposer(page,{image:true});
+   await waitForPrompt(page);
+ }
+ function tileFor(page,id) {
+@@ -74,7 +74,8 @@
+         await visit(page,projectPage(project));
+         await inProject(page,project);
+         await trigger.click();
+-        await page.getByRole('radio',{name:'Image',exact:true}).click();
++        const direct=page.getByRole('textbox',{name:'Describe the image',exact:true});
++        if(!await direct.isVisible())await page.getByRole('radio',{name:'Image',exact:true}).click();
+         await page.getByRole('button',{name:/^Aspect ratio:/}).waitFor();
+         const model=await selectModel(page,modelName(options.model));
+         const ratio=options.aspect;
+@@ -90,7 +91,9 @@
+         const size=page.getByRole('radio',{name:options.resolution?.toLowerCase() || '1k',exact:true});
+         if (options.resolution || await size.count()) await size.click();
+         if (options.thinking) await page.getByRole('radio',{name:options.thinking,exact:true}).click();
+-        await page.getByRole('radio',{name:'x1',exact:true}).click();
++        const single=page.getByRole('radio',{name:'x1',exact:true});
++        await single.click();
++        if(!await single.isChecked())throw new Error('Cannot confirm a single image.');
+         const amount=await readQuote(page);
+         const aspect=await page.getByRole('button',{name:/^Aspect ratio:/}).getAttribute('aria-label');
+         ops.quote={model,aspect:aspect.split(': ')[1],credits:amount,submitted:false};
+--- a/src/projects.js
++++ b/src/projects.js
+@@ -1,5 +1,5 @@
+ import {monitored,needsAccountReview} from './guard.js';
+-import { visit, projectPage, browserProfile } from './browser.js';
++import { dismissFlowTour, visit, projectPage, browserProfile } from './browser.js';
+ import {join} from 'node:path';
+
+ async function projectsHome(page) {
+@@ -21,18 +21,28 @@
+   await page.waitForURL(/\/project\/[0-9a-f-]{36}/i,{timeout:60000});
+   const id = new URL(page.url()).pathname.split('/')[2];
+   const heading = page.getByRole('navigation').first().getByRole('heading').first();
+-  if (name) {
+-    await renameProject(page,id,name);
+-  }
+-  return {id, name: await heading.innerText(), url:projectPage(id)};
++  if (name) return renameProject(page,id,name);
++  const field=page.getByRole('textbox',{name:'Editable text',exact:true});
++  await heading.or(field).first().waitFor();
++  const title=await field.isVisible()?await projectTitle(field):await heading.innerText();
++  return {id,name:title,url:projectPage(id)};
++}
++
++function projectTitle(field){
++  return field.evaluate(el=>el.value??el.innerText);
+ }
+
+ export async function renameProject(page,id,name) {
+   if (!name?.trim()) throw new Error('Enter a project name.');
+   if (page.url() !== projectPage(id)) await visit(page,projectPage(id));
+   const field=page.getByRole('textbox',{name:'Editable text',exact:true});
++  await field.waitFor();
++  await dismissFlowTour(page);
+   await field.fill(name);
+   await field.press('Enter');
+-  await page.getByRole('heading',{name,exact:true}).first().waitFor();
++  const heading=page.getByRole('heading',{name,exact:true}).first();
++  await field.or(heading).first().waitFor();
++  if(!await heading.isVisible()&&await projectTitle(field)!==name)
++    throw new Error('Flow did not retain the project title.');
+   return {id,name,url:projectPage(id)};
+ }
