@@ -1,7 +1,7 @@
 {
   "release": {
     "file": "google-flow-cli-0.3.6.tgz",
-    "sha256": "58b2acab42d2bcd6bfdca79b3d91cf059f70bca6de85faa36d55f2b1decb187d"
+    "sha256": "edc5621904b31449744d90537d56a9c3e4034babf32c845e375a86592ef97d10"
   },
   "files": {
     "CAPABILITIES.md": "600d42dc7c62bc9c2b6f39724a05a0e75c553c2cea3e999edc4e0017961419c3",
@@ -70,12 +70,12 @@
     "src/actions.js": "ddf56e4af05ae83e25bf43607f0b623c47ccb7ef1bac4d275f0dc214ce281e0b",
     "src/agent.js": "35579aab5d2f132b1bed68bb1568e90113f0cb9ce6a94f02cb07f7f3cbb74d95",
     "src/batches.js": "d562cb3f7ea0c355c665dc53ba83e211edb5c1b8626812348c733026cf8ce344",
-    "src/browser.js": "b4edc52ba170d14d4dcb267b691a22f586592b58a2d445ee12c4c36dac7eb02a",
+    "src/browser.js": "8573da2bde3eb0dc316036dd948908ba201e817ca8a447499853c381e5e293c6",
     "src/canvas.js": "aa3520c66ee3e245d38e89f399540dce1d83351bb3079efd0aa627fa76459931",
     "src/cast.js": "07074797ccaa703c6edaeb346694f03b2facd68e318069ad0e4ef077399ccf9b",
     "src/commands.js": "d61f872d0ab2e8e7c6123de6119caabb856f87520195583fa3411da0029978bb",
     "src/composite.js": "4cc29bafe0f342f0731caa1b6153774068d5c9d0fdbe1f39c09c78cf07b83995",
-    "src/creation.js": "5dbbe39bef075ea44d232b467d42be632818c8aeb21c5626c488e88fe793cdf4",
+    "src/creation.js": "da8b30d4a24ca53bdbeb6a37bb62dc93adc431b912bec97f377d1bb901bedda8",
     "src/desk.js": "c5218214bf219c44d39efbaeca7204bc5ce30556f0081dc4eb4b10c4939cbeb3",
     "src/direct.js": "0072d3ebfa5243b4cfd670af2a1bbcd11e8fc3ac02d35db4789a9049085b43f1",
     "src/editors.js": "45efcec0ec6d8964229accc8637961c2439633d87d69e0e3327f2ce9b49d5a9b",
@@ -86,7 +86,7 @@
     "src/http-jobs.js": "854e6aa50b721f78b4721d3cab63d2e6f5c6563ef3936a0a7c1e0b45eaecee8a",
     "src/http-tools.js": "e95f533278f7f3f11992b054d39190469268dcc0c7893ebd146c86f3d101def7",
     "src/image-edit.js": "b840fb633b2bfdbc2c309109ac159457cc4cf8c0901f24bb8b2ff451b2ea27cc",
-    "src/images.js": "41abfcebcf9413f32bd1af83308f96805fb49d860d6dac02ab968fe1fc83f13c",
+    "src/images.js": "8af55442e731d2e4b5d0208b09650e76a79a98ceff210df9107242935da0fc09",
     "src/ingredients.js": "c97d59c1da57abbe7c95d0790986400ab31177c85920a5a8768014ba5bd02a48",
     "src/installer.js": "022503bbf0183eb4fa5b06007f6a88a5b02c37372d8006b0f7b65218ad6f5f2a",
     "src/interval.js": "9a3e278f93e3fe713c27b1a95a3ec2a10ee6667e9b2481d893badbb517ef12de",
@@ -105,7 +105,7 @@
     "src/post.js": "5246e0a62a4a3548e8eef0abd6ac0a75c7c98050e1538ced91415932f84798a3",
     "src/profiles.js": "acc238b23accc1939021d633f2287b79dc6c28b53ff3a1d15d5b2b7865d91639",
     "src/project-memory.js": "9dd5ab5618f37605bb5fddf78e1090f391f4eaeb742dc71892de726caadfb384",
-    "src/projects.js": "a852731902e51fb320453c1eacf7f251ea9678e7a90538d2e9ae72c757dc3434",
+    "src/projects.js": "ccb9bf0ce9c508f52d403a6096a7163ded788e04b1d43b171467994e0d52c6ca",
     "src/quote.js": "a69d9bac34bf4ab870b010feb57ea0f908e624e879ab3a27a5ac14e9ef8e82f9",
     "src/recipes.js": "f94d584266736909acf2d73d052fa7ba745cb4b4018949746a47572b828e751d",
     "src/reel.js": "d1085d6d96eaa00c36ef58e129b03b5ccebefcab5cdf4c02ba07c5853be147b0",
